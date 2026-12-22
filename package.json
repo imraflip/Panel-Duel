@@ -1,0 +1,17 @@
+{
+  "name": "panel-duel",
+  "version": "1.0.0",
+  "description": "A three-button comic duel for the Cloud9 x JetBrains booth.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test/rules.test.js",
+    "soak": "node test/soak.js",
+    "balance": "node test/balance.js",
+    "shots": "node test/shots.js && node test/board.js && node test/viewer.js && node test/wall.js"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
