@@ -1,0 +1,335 @@
+{
+  "issue": 3,
+  "matches": [
+    {
+      "issue": 1,
+      "day": "2026-12-21",
+      "dateLabel": "MON 21 DEC 2026",
+      "sides": [{ "cpu": null }, { "cpu": "aggro" }],
+      "score": [5, 8],
+      "winner": 1,
+      "clashes": [
+        {
+          "n": 1,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": 0.3333333333333333, "sharp": true, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "faster" },
+          "word": "SHING!",
+          "caption": "BLADE LOCK! BLUE WAS FASTER"
+        },
+        {
+          "n": 2,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": -1.847613595441604, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "sharp" },
+          "word": "KRANG!",
+          "caption": "BLADE LOCK! SHARP STRIKE WINS"
+        },
+        {
+          "n": 3,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -0.43273629529091284, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 4,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "CLANG!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 5,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.072222026173646, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "PARRY!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 6,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -2.1924757093967244, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 7,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.1871569709541885, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "CLANG!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 8,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -0.6508613232523226, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "PARRY!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 9,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.3873393256062017, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 10,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": -1.2019957124721246, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "sharp", "super": true },
+          "word": "SUPER!",
+          "caption": "SUPER WIN! 2 POINTS FOR BLUE"
+        },
+        {
+          "n": 11,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.521255934269477, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "PARRY!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 12,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": -0.5876195807475595, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "sharp" },
+          "word": "KRANG!",
+          "caption": "BLADE LOCK! SHARP STRIKE WINS"
+        }
+      ],
+      "sharp": 12,
+      "bestStreak": 2,
+      "humans": 1,
+      "name": "RAF"
+    },
+    {
+      "issue": 2,
+      "day": "2026-12-21",
+      "dateLabel": "MON 21 DEC 2026",
+      "sides": [{ "cpu": null }, { "cpu": "aggro" }],
+      "score": [4, 9],
+      "winner": 1,
+      "clashes": [
+        {
+          "n": 1,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "dash", "t": 0.2833333333333333, "sharp": true, "late": false },
+          "res": { "winner": 0, "kind": "strikeWins" },
+          "word": "KRAK!",
+          "caption": "STRIKE BEATS DASH"
+        },
+        {
+          "n": 2,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "dash", "t": 0.2833333333333333, "sharp": true, "late": false },
+          "res": { "winner": 0, "kind": "strikeWins" },
+          "word": "BAM!",
+          "caption": "STRIKE BEATS DASH"
+        },
+        {
+          "n": 3,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.3, "sharp": true, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 4,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": -0.28099179145259257, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "sharp", "super": true },
+          "word": "SUPER!",
+          "caption": "SUPER WIN! 2 POINTS FOR BLUE"
+        },
+        {
+          "n": 5,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.2439246730102833, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins", "super": true },
+          "word": "SUPER!",
+          "caption": "SUPER WIN! 2 POINTS FOR RED"
+        },
+        {
+          "n": 6,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.3333333333333333, "sharp": true, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 7,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.35, "sharp": true, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "CLANG!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 8,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.3651677823780721, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "PARRY!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 9,
+          "a": { "move": "guard", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.3, "sharp": true, "late": false },
+          "res": { "winner": null, "kind": "staredown" },
+          "word": "GRRR...",
+          "caption": "STAREDOWN. NO POINT"
+        },
+        {
+          "n": 10,
+          "a": { "move": "guard", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.2833333333333333, "sharp": true, "late": false },
+          "res": { "winner": null, "kind": "staredown" },
+          "word": "GRRR...",
+          "caption": "STAREDOWN. NO POINT"
+        },
+        {
+          "n": 11,
+          "a": { "move": "guard", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "dash", "t": 0.3, "sharp": true, "late": false },
+          "res": { "winner": 1, "kind": "dashWins", "super": true },
+          "word": "SUPER!",
+          "caption": "SUPER WIN! 2 POINTS FOR RED"
+        },
+        {
+          "n": 12,
+          "a": { "move": "guard", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "dash", "t": -1.4887171860008177, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "dashWins" },
+          "word": "FWOOSH!",
+          "caption": "DASH SLIPS PAST GUARD"
+        }
+      ],
+      "sharp": 12,
+      "bestStreak": 2,
+      "humans": 1,
+      "name": "ZED 2"
+    },
+    {
+      "issue": 3,
+      "day": "2026-12-21",
+      "dateLabel": "MON 21 DEC 2026",
+      "sides": [{ "cpu": null }, { "cpu": "copycat" }],
+      "score": [6, 8],
+      "winner": 1,
+      "clashes": [
+        {
+          "n": 1,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "dash", "t": -1.8968466176651413, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "strikeWins" },
+          "word": "KRAK!",
+          "caption": "STRIKE BEATS DASH"
+        },
+        {
+          "n": 2,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": -1.8591312616753077, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "sharp" },
+          "word": "KRANG!",
+          "caption": "BLADE LOCK! SHARP STRIKE WINS"
+        },
+        {
+          "n": 3,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": 0.31666666666666665, "sharp": true, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 4,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -0.24494987268311363, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "CLANG!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 5,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.6846053527823335, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "PARRY!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 6,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -0.49204075142430836, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 7,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.402711208009471, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "CLANG!",
+          "caption": "GUARD COUNTERS STRIKE"
+        },
+        {
+          "n": 8,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": 0.2833333333333333, "sharp": true, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "faster", "super": true },
+          "word": "SUPER!",
+          "caption": "SUPER WIN! 2 POINTS FOR BLUE"
+        },
+        {
+          "n": 9,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": -0.42526838141493606, "sharp": false, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "sharp" },
+          "word": "SHING!",
+          "caption": "BLADE LOCK! SHARP STRIKE WINS"
+        },
+        {
+          "n": 10,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "strike", "t": 0.3, "sharp": true, "late": false },
+          "res": { "winner": 0, "kind": "bladeLock", "how": "faster" },
+          "word": "KRANG!",
+          "caption": "BLADE LOCK! BLUE WAS FASTER"
+        },
+        {
+          "n": 11,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -1.2533259526050338, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins", "super": true },
+          "word": "SUPER!",
+          "caption": "SUPER WIN! 2 POINTS FOR RED"
+        },
+        {
+          "n": 12,
+          "a": { "move": "strike", "t": 0.26666666666666666, "sharp": true, "late": false },
+          "b": { "move": "guard", "t": -2.4862232982491452, "sharp": false, "late": false },
+          "res": { "winner": 1, "kind": "guardWins" },
+          "word": "KLONK!",
+          "caption": "GUARD COUNTERS STRIKE"
+        }
+      ],
+      "sharp": 12,
+      "bestStreak": 3,
+      "humans": 1,
+      "name": "???"
+    }
+  ]
+}

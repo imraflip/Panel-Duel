@@ -1,0 +1,9 @@
+dist/
+shots/
+package-lock.json
+.internal/
+.junie/
+.idea/
+*.md
+index.html
+tests/fixtures/

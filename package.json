@@ -5,13 +5,29 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "node build.js",
-    "test": "node test/rules.test.js",
-    "soak": "node test/soak.js",
-    "balance": "node test/balance.js",
-    "shots": "node test/shots.js && node test/board.js && node test/viewer.js && node test/wall.js"
+    "build": "vite build",
+    "test": "vitest run",
+    "soak": "vitest run tests/headless/soak.test.ts",
+    "balance": "node scripts/balance.ts",
+    "shots": "node scripts/shots.ts",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
-    "@napi-rs/canvas": "1.2.1"
-  }
+    "@eslint/js": "^10.0.1",
+    "@napi-rs/canvas": "1.2.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
 }

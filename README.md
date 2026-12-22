@@ -33,24 +33,36 @@ Any key (or a tap) on the start screen opens the match screen, and the match sta
 - Nobody playing: the start screen shows two computer fighters dueling nonstop.
 - A player who walks away is dropped after 3 frozen clashes and the game resets.
 
-## Code
+## Architecture
 
-- `src/rules.js`: rules, match flow and the computer opponent (no drawing, runs in node).
-- `src/comic.js`: the comic drawing kit (halftone, speed lines, sound words, fighters).
-- `src/game.js`: screens and animation, pure canvas.
-- `src/audio.js`: all sounds made live with Web Audio.
-- `src/main.js`: browser start-up, input and saving.
-- `build.js`: inlines the font and scripts into `dist/index.html`.
+Strict TypeScript, drawn on one Canvas 2D with our own comic drawing kit. Vite packs the code and the font into a single offline file. There is no game engine and nothing is loaded at runtime. Vitest runs the tests, with fast-check for the rules that must always hold.
+
+The game shows one screen at a time. `src/game.ts` switches between them and passes each one time, input and a canvas to draw on.
+
+- `src/core/`: the rules, match flow, computer opponent and today's ranking. No drawing and no browser code. The same seed always gives the same match.
+- `src/render/`: how things look: colours, halftone dots, sound words, fighters, scenery and the comic page.
+- `src/screens/`: one class per screen: start screen demo (`attract`), rules and countdown (`start`), `match`, `name`, `page`, `wall` and `book`.
+- `src/input/`: turns keys, taps and gamepad buttons into game actions.
+- `src/audio/`: all sounds, made live with Web Audio.
+- `src/storage/`: saves today's matches in the browser, or in memory when the browser blocks it.
+- `src/main.ts`: starts it all in the browser: canvas size, frame loop, input and the `#wall` screen.
+
+## Commands
+
+Needs Node 22.18 or newer.
 
 ```
-npm install              # once, for the screenshot tests
-node build.js            # build dist/index.html
-node test/rules.test.js  # rules tests
-node test/balance.js     # thousands of simulated matches against each CPU style
-node test/soak.js        # 40 minutes of simulated booth traffic
-node test/viewer.js      # wall and page viewer screenshots
-node test/board.js       # name entry and today's board screenshots
-node test/shots.js       # screenshots of every screen into test/shots
+npm install         # once
+npm run dev         # play it with live reload
+npm run build       # build dist/index.html
+npm run preview     # open the built file on a local server
+npm test            # all tests, with 40 minutes of simulated booth traffic
+npm run soak        # only the booth traffic
+npm run typecheck   # TypeScript
+npm run lint        # ESLint
+npm run format      # Prettier
+npm run shots       # screenshots of every screen into shots/
+npm run balance     # thousands of simulated matches against each CPU style
 ```
 
 ## Credits

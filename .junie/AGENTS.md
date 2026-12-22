@@ -3,19 +3,29 @@
 A three-button comic sword duel for the Cloud9 x JetBrains booth. One player (Blue) against the computer (Red). Each clash freezes into a comic panel, every match becomes a comic page, and a second screen shows today's pages and top duelists. It must run offline from one HTML file.
 
 ## Layout
-- src/rules.js: rules, match flow, CPU styles. No drawing; runs in node.
-- src/comic.js: comic drawing kit (halftone, speed lines, sound words, fighters).
-- src/game.js: screens and animation on one 1920x1080 canvas.
-- src/audio.js: sounds made with Web Audio.
-- src/main.js: browser start-up, input, saving to localStorage.
-- build.js: inlines the font and scripts into dist/index.html.
-- test/: rule tests, booth soak, balance runs, screenshot scripts.
+- src/core/: rules, match flow, CPU styles, ranking, seeded random. Imports nothing outside core; no drawing, no browser code.
+- src/render/: colours and layout sizes (theme.ts), comic drawing kit, fighters, scenes, the comic page.
+- src/screens/: one class per screen (attract, start, match, name, page, wall, book) behind the Screen interface in screen.ts. context.ts holds what they share; stage.ts, stamps.ts and hud.ts draw the duel.
+- src/input/: keyboard, pointer and gamepad turned into game actions.
+- src/audio/sound.ts: sounds made with Web Audio.
+- src/storage/store.ts: saves in localStorage, or in memory when it is blocked.
+- src/game.ts: switches screens, runs update and draw. No browser code.
+- src/main.ts: browser start-up: canvas, letterboxing, frame loop, input, #wall mode.
+- index.html, vite.config.ts: the Vite build into one file, dist/index.html.
+- tests/unit, tests/property, tests/headless: Vitest tests. headless/ plays the whole game without a browser.
+- scripts/: screenshots and balance runs.
+
+Local imports end in .ts, so node can run the scripts without a build.
 
 ## Commands
+- npm run dev: play with live reload
 - npm run build: build dist/index.html
-- npm test: rule tests
-- npm run soak: 40 minutes of simulated booth traffic
-- npm run shots: screenshots into test/shots
+- npm run preview: open the built file on a local server
+- npm test: all tests, the booth soak included
+- npm run soak: only the soak, 40 minutes of simulated booth traffic
+- npm run typecheck, npm run lint, npm run format: TypeScript, ESLint, Prettier
+- npm run shots: screenshots into shots/ (npm run shots -- book for one group)
+- npm run balance: thousands of simulated matches against each CPU style
 
 ## Rules for every change
 - Keep the game exactly as it plays unless the task asks for a change: same timings, rules, CPU styles, screens and text.
