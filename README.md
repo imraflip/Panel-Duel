@@ -1,5 +1,7 @@
 # Panel-Duel
 
+[![CI](https://github.com/imraflip/Panel-Duel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imraflip/Panel-Duel/actions/workflows/ci.yml)
+
 A three-button comic duel for the Cloud9 x JetBrains booth. You play Blue against the computer (Red): lock a move, wait for the NOW! flash, and every clash freezes into a comic panel. The match becomes a one-page comic that goes up on the booth wall.
 
 ## Play
@@ -58,12 +60,44 @@ npm run build       # build dist/index.html
 npm run preview     # open the built file on a local server
 npm test            # all tests, with 40 minutes of simulated booth traffic
 npm run soak        # only the booth traffic
+npm run test:e2e    # plays the built game in Google Chrome (about 6 minutes)
 npm run typecheck   # TypeScript
 npm run lint        # ESLint
 npm run format      # Prettier
 npm run shots       # screenshots of every screen into shots/
 npm run balance     # thousands of simulated matches against each CPU style
 ```
+
+## Development
+
+Open the project folder in WebStorm and run `npm install` once. The run configurations are saved with the project in `.idea/runConfigurations`, so they are already in the run menu:
+
+| Run configuration | What it does |
+|---|---|
+| Dev server | the game with live reload, on http://localhost:5173 |
+| Debug dev server in Chrome | opens the dev server in Chrome with breakpoints. Start Dev server first, then press Debug |
+| Build | builds `dist/index.html` |
+| Play in Chrome | opens the built game |
+| Wall screen in Chrome | opens the built game's second screen (`#wall`) |
+| Unit tests | all Vitest tests except the Chrome tests |
+| Booth soak | only the 40 minutes of simulated booth traffic |
+| Chrome tests | builds the game and tests it in Google Chrome, about 6 minutes |
+
+What the tests cover:
+
+- `tests/unit/`: the rules, match flow, duel timing, ranking, saves and input, one part at a time.
+- `tests/property/`: rules that must hold for any moves and any seed, tried with many random matches.
+- `tests/headless/`: the whole game without a browser: today's board, the wall and book, and the booth soak.
+- `tests/e2e/`: the built game in the installed Google Chrome. Each test also fails on any console error.
+  - `start`: any key opens the start screen, and the match starts after 5 seconds.
+  - `match`: a full match with `A`, `S` and `D`, the name and the comic page. `J`, `K` and `L` do nothing.
+  - `wall`: names on the board, opening the book, turning its pages and closing it.
+  - `safety`: `Esc` goes back to the start screen from everywhere (from the book, first to the wall).
+  - `offline`: the game asks the network for nothing but its own file.
+  - `speed`: at least 50 frames per second during a match.
+  - `wide`: at 1536x730 the duel fills the width and the other screens stay in the middle.
+
+The Chrome tests run without a window. To watch them, run `SHOW_CHROME=1 npm run test:e2e` and keep that window visible: Chrome stops drawing a minimised one.
 
 ## Credits
 

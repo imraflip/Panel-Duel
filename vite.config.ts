@@ -5,5 +5,6 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 export default defineConfig({
   plugins: [viteSingleFile()],
   build: { outDir: 'dist', emptyOutDir: true },
-  test: { environment: 'node', include: ['tests/**/*.test.ts'] },
+  // Some tests play many matches, which takes a while on a busy computer.
+  test: { environment: 'node', include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
 });

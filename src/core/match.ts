@@ -29,7 +29,6 @@ export const CHAPTERS: readonly Chapter[] = [
     rule: 'THE FLASH IS SHORTER NOW. ONLY THE FASTEST GET SHARP MOVES.',
   },
 ];
-export const TOTAL = CHAPTERS.reduce((n, c) => n + c.clashes, 0);
 
 const WORDS: Readonly<Record<ClashKind, readonly string[]>> = {
   strikeWins: ['KRAK!', 'BAM!', 'THWAK!'],

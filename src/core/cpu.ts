@@ -43,12 +43,10 @@ export function predict(moves: readonly Move[]): Move {
 }
 
 export class Cpu {
-  readonly style: CpuStyle;
   private readonly spec: CpuStyleSpec;
   private readonly rnd: Rng;
 
   constructor(style: CpuStyle, rnd: Rng) {
-    this.style = style;
     this.spec = STYLES[style];
     this.rnd = rnd;
   }

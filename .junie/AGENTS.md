@@ -11,8 +11,11 @@ A three-button comic sword duel for the Cloud9 x JetBrains booth. One player (Bl
 - src/storage/store.ts: saves in localStorage, or in memory when it is blocked.
 - src/game.ts: switches screens, runs update and draw. No browser code.
 - src/main.ts: browser start-up: canvas, letterboxing, frame loop, input, #wall mode.
+- .github/workflows/ci.yml: every check on GitHub, for pushes and pull requests to main.
+- .idea/runConfigurations: WebStorm's shared run menu.
 - index.html, vite.config.ts: the Vite build into one file, dist/index.html.
 - tests/unit, tests/property, tests/headless: Vitest tests. headless/ plays the whole game without a browser.
+- tests/e2e: browser tests of dist/index.html in Google Chrome. support/ starts Chrome, talks to it and reads what the game draws.
 - scripts/: screenshots and balance runs.
 
 Local imports end in .ts, so node can run the scripts without a build.
@@ -23,6 +26,7 @@ Local imports end in .ts, so node can run the scripts without a build.
 - npm run preview: open the built file on a local server
 - npm test: all tests, the booth soak included
 - npm run soak: only the soak, 40 minutes of simulated booth traffic
+- npm run test:e2e: build, then the browser tests, about 6 minutes. No window opens; SHOW_CHROME=1 shows one, which must stay visible
 - npm run typecheck, npm run lint, npm run format: TypeScript, ESLint, Prettier
 - npm run shots: screenshots into shots/ (npm run shots -- book for one group)
 - npm run balance: thousands of simulated matches against each CPU style
@@ -34,6 +38,6 @@ Local imports end in .ts, so node can run the scripts without a build.
 - Original names and art only. No Riot Games names, characters or assets.
 - On-screen text is plain, short English in capitals, in the comic style already used.
 - After any change, run npm test, npm run soak and npm run build, and fix anything that fails.
-- Checks in a real browser use Playwright with Google Chrome (channel chrome), never Chromium.
+- Checks in a real browser use the installed Google Chrome through tests/e2e/support, never Playwright or Chromium. Open tabs, not new windows.
 - Commit only when asked. Commit messages are clean English sentences with a capital letter, no prefixes such as feat: or fix:, and no co-author lines.
 - Never commit .internal/.
