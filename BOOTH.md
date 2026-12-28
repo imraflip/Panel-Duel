@@ -13,7 +13,7 @@ Panel Duel is a two-minute sword duel for one player against the computer. The *
    - **Main screen:** two fighters dueling and a yellow sign, PRESS ANY KEY TO PLAY.
    - **Second screen:** TODAY'S TOP DUELISTS on the left and TODAY'S PAGES on the right.
 5. If a window is not full screen, click it and press **F11** (Mac: **Control+Command+F**). If it is on the wrong screen, press F11, drag it across and press F11 again.
-6. Click the game once, so that it gets the keys.
+6. Click the game once, so that it gets the keys. The click starts a match, so press **Esc** to go back to the start screen.
 
 ## 2. Keys for staff
 
