@@ -53,6 +53,8 @@ const pageText = (record: MatchRecord): string[] => {
   renderPage(g, record);
   return texts;
 };
+const firstClash = (record: Record<string, unknown>): Record<string, unknown> =>
+  (record.clashes as Record<string, unknown>[])[0]!;
 
 // Browser storage that holds at most `room` characters.
 function fakeStorage(start: Record<string, string> = {}, room = Infinity) {
@@ -112,6 +114,25 @@ describe('old saves', () => {
       expect(createLocalStore(fakeStorage({ [SAVE_KEY]: raw }).storage).load()).toEqual(emptySave());
     },
   );
+
+  test.each<[string, (record: Record<string, unknown>) => void]>([
+    ['lock move', (record) => ((firstClash(record).a as Record<string, unknown>).move = 'teleport')],
+    ['lock sharp flag', (record) => ((firstClash(record).a as Record<string, unknown>).sharp = 'sharp')],
+    ['match sharp count', (record) => (record.sharp = -1)],
+    ['score', (record) => (record.score = [5, '3'])],
+    ['match winner', (record) => (record.winner = 2)],
+    ['clash winner', (record) => ((firstClash(record).res as Record<string, unknown>).winner = 2)],
+    ['clash type', (record) => ((firstClash(record).res as Record<string, unknown>).kind = 'unknown')],
+    ['word', (record) => (firstClash(record).word = '  ')],
+    ['caption', (record) => (firstClash(record).caption = '')],
+  ])('skips only a match with an invalid %s', (_field, invalidate) => {
+    const invalid = JSON.parse(JSON.stringify(match(2))) as Record<string, unknown>;
+    invalidate(invalid);
+    const raw = JSON.stringify({ issue: 3, matches: [match(1), invalid, match(3)] });
+    const loaded = createLocalStore(fakeStorage({ [SAVE_KEY]: raw }).storage).load();
+
+    expect(loaded.matches).toEqual([match(1), match(3)]);
+  });
 
   test('filters unusable matches but retains optional and legacy-compatible fields', () => {
     const partialClash = {

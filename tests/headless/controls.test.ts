@@ -53,6 +53,8 @@ test('a gamepad plays every clash and saves the comic page', () => {
   expect(match.clashes.length).toBeGreaterThanOrEqual(12);
   expect(match.clashes.length).toBeGreaterThanOrEqual(total);
   expect(match.clashes.length).toBeLessThanOrEqual(hardCap);
+  expect(match.sharp).toBe(match.clashes.length);
+  expect(match.sharp).toBeGreaterThan(0);
   expect(new Set(intended)).toEqual(new Set(MOVES));
   expect(match.clashes.map((clash) => clash.a.move)).toEqual(intended);
   expect(match.clashes.every((clash) => clash.a.sharp)).toBe(true);
@@ -104,6 +106,8 @@ test('move tile taps play every clash and the comic page saves itself', () => {
   expect(match.clashes.length).toBeGreaterThanOrEqual(12);
   expect(match.clashes.length).toBeGreaterThanOrEqual(total);
   expect(match.clashes.length).toBeLessThanOrEqual(hardCap);
+  expect(match.sharp).toBe(match.clashes.length);
+  expect(match.sharp).toBeGreaterThan(0);
   expect(new Set(intended)).toEqual(new Set(MOVES));
   expect(match.clashes.map((clash) => clash.a.move)).toEqual(intended);
   expect(match.clashes.every((clash) => clash.a.sharp)).toBe(true);

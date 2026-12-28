@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { MOVES } from '../../src/core/moves.ts';
 import { rng } from '../../src/core/rng.ts';
+import { MAX_MATCHES } from '../../src/storage/store.ts';
 import { blankCanvas } from './blankCanvas.ts';
 import { Booth } from './booth.ts';
 
@@ -60,7 +61,7 @@ test('40 minutes of booth traffic', { timeout: 120_000 }, () => {
   expect(matches).toBeGreaterThan(10);
   expect(aborts).toBeGreaterThan(0);
   expect(longest).toBeLessThan(180);
-  expect(booth.saved.matches.length).toBe(Math.min(matches, 60));
+  expect(booth.saved.matches.length).toBe(Math.min(matches, MAX_MATCHES));
   expect(booth.saved.issue).toBe(matches);
   // Left alone, it always comes back to the start screen.
   booth.until(() => booth.screen === 'attract');
