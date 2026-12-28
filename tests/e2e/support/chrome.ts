@@ -16,6 +16,8 @@ const FLAGS = [
   '--no-first-run',
   '--no-default-browser-check',
   '--mute-audio',
+  // Without this, performance.memory is rounded and hardly ever updated.
+  '--enable-precise-memory-info',
   // Without a window: Chrome stops drawing a window that is minimised. SHOW_CHROME=1 opens one to watch.
   ...(process.env.SHOW_CHROME ? [] : ['--headless=new']),
 ];

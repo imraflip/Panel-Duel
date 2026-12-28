@@ -30,6 +30,8 @@ Any key (or a tap) on the start screen opens the match screen, and the match sta
 
 ## Booth setup
 
+Start both screens with `booth/start-booth.bat` (Windows) or `booth/start-booth.sh` (macOS and Linux). Booth staff: read [BOOTH.md](BOOTH.md).
+
 - Main screen: `dist/index.html`.
 - Second screen: the same file with `#wall` at the end of the address. It shows today's top duelists (wins against the CPU first, then the score margin, then sharp moves), today's pages and stats, and updates live after every match (both windows share the browser's local storage). No network is needed.
 - Nobody playing: the start screen shows two computer fighters dueling nonstop.
@@ -61,6 +63,7 @@ npm run preview     # open the built file on a local server
 npm test            # all tests, with 40 minutes of simulated booth traffic
 npm run soak        # only the booth traffic
 npm run test:e2e    # plays the built game in Google Chrome (about 6 minutes)
+npm run booth-test  # 30 minutes of real-time booth traffic in Google Chrome, with the game and the wall
 npm run typecheck   # TypeScript
 npm run lint        # ESLint
 npm run format      # Prettier
@@ -96,6 +99,8 @@ What the tests cover:
   - `offline`: the game asks the network for nothing but its own file.
   - `speed`: at least 50 frames per second during a match.
   - `wide`: at 1536x730 the duel fills the width and the other screens stay in the middle.
+
+`npm run booth-test` is separate because it takes about 33 minutes. It opens the game and the wall in two windows of one Chrome and sends players who finish, walk away or get reset, while others read the book on the wall. Every minute it logs frames per second, memory, storage and saved matches. Then it moves the clock to the next day and checks that the wall starts empty. `BOOTH_MINUTES=3 npm run booth-test` makes a short trial.
 
 The Chrome tests run without a window. To watch them, run `SHOW_CHROME=1 npm run test:e2e` and keep that window visible: Chrome stops drawing a minimised one.
 

@@ -16,6 +16,7 @@ A three-button comic sword duel for the Cloud9 x JetBrains booth. One player (Bl
 - index.html, vite.config.ts: the Vite build into one file, dist/index.html.
 - tests/unit, tests/property, tests/headless: Vitest tests. headless/ plays the whole game without a browser.
 - tests/e2e: browser tests of dist/index.html in Google Chrome. support/ starts Chrome, talks to it and reads what the game draws.
+- booth/: launchers that open the game and the wall in Google Chrome. BOOTH.md is the guide for booth staff.
 - scripts/: screenshots and balance runs.
 
 Local imports end in .ts, so node can run the scripts without a build.
@@ -27,6 +28,7 @@ Local imports end in .ts, so node can run the scripts without a build.
 - npm test: all tests, the booth soak included
 - npm run soak: only the soak, 40 minutes of simulated booth traffic
 - npm run test:e2e: build, then the browser tests, about 6 minutes. No window opens; SHOW_CHROME=1 shows one, which must stay visible
+- npm run booth-test: build, then 30 minutes of real-time booth traffic in Chrome, with the game and the wall in two windows. BOOTH_MINUTES=3 makes a short trial
 - npm run typecheck, npm run lint, npm run format: TypeScript, ESLint, Prettier
 - npm run shots: screenshots into shots/ (npm run shots -- book for one group)
 - npm run balance: thousands of simulated matches against each CPU style

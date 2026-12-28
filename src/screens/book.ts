@@ -142,16 +142,15 @@ export class BookScreen implements Screen {
     const n = this.ctx.today().length;
     const cx = x + w / 2;
     const band = y + h * 0.28;
-    g.save();
-    g.fillStyle = PAPER;
-    g.fillRect(x, y, w, h);
-    g.beginPath();
-    g.rect(x, y, w, h);
-    g.clip();
-    halftone(g, x, y, w, h, 'rgba(13,11,16,0.06)', { step: 10, max: 2.2, fx: 0, fy: 1 });
+    // Thousands of dots, so they are drawn only once.
+    const paper = this.ctx.image('inside-cover', w, h, (p) => {
+      p.fillStyle = PAPER;
+      p.fillRect(0, 0, w, h);
+      halftone(p, 0, 0, w, h, 'rgba(13,11,16,0.06)', { step: 10, max: 2.2, fx: 0, fy: 1 });
+    });
+    g.drawImage(paper, x, y);
     g.fillStyle = INK;
     g.fillRect(x + 36, band, w - 72, 200);
-    g.restore();
     logo(g, cx, band + 100, 96, -0.04);
     g.textAlign = 'center';
     g.textBaseline = 'middle';

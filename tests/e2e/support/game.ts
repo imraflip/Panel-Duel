@@ -20,9 +20,36 @@ export interface OpenOptions {
   save?: SaveData;
   // Lets only the page itself through and refuses every other request.
   offline?: boolean;
+  // Its own window, so that it keeps drawing next to another one.
+  newWindow?: boolean;
+  // The booth's second screen (#wall).
+  wall?: boolean;
+  // A clock that starts at noon today and that setDaysAhead moves.
+  fakeClock?: boolean;
 }
 
-// The game in its own Chrome tab, with empty storage. Only the tab in front draws, so one is open at a time.
+declare global {
+  interface Window {
+    daysAhead: number;
+  }
+}
+
+// Runs inside the page, before the game. Noon keeps a long test away from the real midnight.
+function fakeClock(): void {
+  const RealDate = Date;
+  const toNoon = new RealDate().setHours(12, 0, 0, 0) - RealDate.now();
+  window.daysAhead = 0;
+  const now = (): number => RealDate.now() + toNoon + window.daysAhead * 86_400_000;
+  window.Date = class extends RealDate {
+    constructor(...args: [] | [number]) {
+      super(args.length ? args[0] : now());
+    }
+    static now = now;
+  } as DateConstructor;
+}
+
+// The game in its own Chrome tab, with empty storage. Only the tab in front of a window draws, so tests open one
+// at a time, or give each its own window.
 export class GameTab {
   // Console warnings and errors, uncaught errors and failed loads.
   readonly problems: string[] = [];
@@ -43,7 +70,10 @@ export class GameTab {
     const { relay } = await startChrome();
     const chrome = await Chrome.connect(relay);
     try {
-      const { targetId } = await chrome.send<{ targetId: string }>('Target.createTarget', { url: 'about:blank' });
+      const { targetId } = await chrome.send<{ targetId: string }>('Target.createTarget', {
+        url: 'about:blank',
+        newWindow: !!options.newWindow,
+      });
       const { sessionId } = await chrome.send<{ sessionId: string }>('Target.attachToTarget', {
         targetId,
         flatten: true,
@@ -81,8 +111,9 @@ export class GameTab {
       const source = `(${seed})(${JSON.stringify(SAVE_KEY)}, ${JSON.stringify(options.save)})`;
       await this.send('Page.addScriptToEvaluateOnNewDocument', { source });
     }
-    await this.send('Page.navigate', { url });
-    await this.see(ATTRACT);
+    if (options.fakeClock) await this.send('Page.addScriptToEvaluateOnNewDocument', { source: `(${fakeClock})()` });
+    await this.send('Page.navigate', { url: options.wall ? url + '#wall' : url });
+    await this.see(options.wall ? WALL : ATTRACT);
   }
 
   private listen(url: string): void {
@@ -221,6 +252,19 @@ export class GameTab {
 
   async saved(): Promise<SaveData> {
     return this.run((key) => JSON.parse(localStorage.getItem(key) ?? 'null') as SaveData, SAVE_KEY);
+  }
+
+  // Megabytes of JavaScript objects still in use, after clearing out the unused ones.
+  async heap(): Promise<number> {
+    await this.send('HeapProfiler.collectGarbage');
+    return this.run(() => {
+      const { memory } = performance as Performance & { memory: { usedJSHeapSize: number } };
+      return memory.usedJSHeapSize / 1024 / 1024;
+    });
+  }
+
+  async setDaysAhead(days: number): Promise<void> {
+    await this.run((n) => void (window.daysAhead = n), days);
   }
 
   async close(): Promise<void> {

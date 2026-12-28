@@ -9,6 +9,7 @@
     "test": "vitest run",
     "soak": "vitest run tests/headless/soak.test.ts",
     "test:e2e": "vite build && vitest run --config vitest.e2e.config.ts --reporter=verbose",
+    "booth-test": "vite build && vitest run --config vitest.booth.config.ts",
     "balance": "node scripts/balance.ts",
     "shots": "node scripts/shots.ts",
     "dev": "vite",
