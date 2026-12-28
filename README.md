@@ -1,109 +1,113 @@
-# Panel-Duel
+# Panel Duel
 
 [![CI](https://github.com/imraflip/Panel-Duel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imraflip/Panel-Duel/actions/workflows/ci.yml)
 
-A three-button comic duel for the Cloud9 x JetBrains booth. You play Blue against the computer (Red): lock a move, wait for the NOW! flash, and every clash freezes into a comic panel. The match becomes a one-page comic that goes up on the booth wall.
+A three-button sword duel for the Cloud9 x JetBrains booth that draws your match as a comic page.
 
-## Play
+**[Play now](https://imraflip.github.io/Panel-Duel/)**
 
-Open `dist/index.html` in any modern browser. No install, no network. The layout fills any window from 16:9 up to about 2.4:1.
+It runs in the browser. A match takes about 100 seconds. The [wall](https://imraflip.github.io/Panel-Duel/#wall) is the booth's second screen: open it in another window of the same browser and your page appears there after your match.
 
-| | Strike | Guard | Dash |
-|---|---|---|---|
-| Keyboard | A | S | D |
-| Gamepad | left face button | bottom face button | right face button |
+![A match: Blue wins a clash with a super move worth 2 points](docs/match.png)
 
-Touch and mouse work too: tap the blue move tiles. Red is always the computer, with one of three styles picked at random each match: Aggro loves to strike, Patient loves to guard and rarely falls for fake flashes, Copycat often copies your last move.
+![The wall: today's top duelists and today's comic pages](docs/wall.png)
 
-- Strike beats Dash, Dash beats Guard, Guard beats Strike.
-- Pick during the NOW! flash and your move is sharp. A sharp strike wins a blade lock; otherwise the faster lock wins it. Pick just after the flash and your move is late (still counts, not sharp). Pick nothing and you freeze, which gives the point away.
-- Same move twice in a row shows a tell over your head.
-- Every sharp move fills your super meter. With a full meter (3), your next win scores 2 points and gets a gold splash panel.
-- A match is 3 chapters of 4 clashes, most points after 12 clashes wins (sudden death on a tie, up to 3 more clashes):
-  1. The Rooftop: the basic rules.
-  2. The Train: fake NOW? flashes. Press during one and you flinch, which loses the clash.
-  3. The Storm: fakes, and a shorter flash window.
-- A match runs about 100 seconds.
-- After the match you type your name (up to 10 letters, digits or spaces) and press Enter to put it on today's board. It saves by itself after 20 quiet seconds.
+## How to play
 
-Any key (or a tap) on the start screen opens the match screen, and the match starts 5 seconds later. Other keys (not while typing a name): `M` sound, `P` wall of pages (click a page to open the book, left and right arrow keys turn the pages, `Esc` closes it), `F` fullscreen, `Esc` back to the start screen (staff reset).
+You are Blue. The computer is Red. Press any key to start.
+
+| Key | Move | Beats |
+|---|---|---|
+| **A** | Strike | Dash |
+| **S** | Guard | Strike |
+| **D** | Dash | Guard |
+
+You can also tap or click the move tiles, or use a gamepad (left, bottom and right face buttons).
+
+1. Wait for NOW!, then pick a move. The winner of the clash scores a point. Pick nothing and you freeze, which gives the point away.
+2. A move picked during the NOW! flash is sharp. Too early or too late still counts, but it is not sharp. If both players strike, a sharp strike beats one that is not. If both are equally sharp, the faster one wins.
+3. Three sharp moves fill your super meter. With a full meter, your next win scores 2 points.
+
+A match has 3 chapters of 4 clashes, and most points wins. A tie adds up to 3 more clashes.
+
+1. The Rooftop has only the basic rules.
+2. The Train adds fake NOW? flashes. Press on one and you flinch, which loses the clash unless Red flinches too.
+3. The Storm has fakes too, and a shorter flash.
+
+Red plays one of three styles: Aggro loves to strike, Patient loves to guard, and Copycat copies your last move. Use the same move twice in a row and a sign over your head gives you away. The same goes for Red.
+
+After the match, type your name to join today's board.
 
 ## Booth setup
 
-Start both screens with `booth/start-booth.bat` (Windows) or `booth/start-booth.sh` (macOS and Linux). Booth staff: read [BOOTH.md](BOOTH.md).
+The booth needs one computer with Google Chrome, two screens and no internet. Download this repository, then run `booth/start-booth.bat` on Windows, or `booth/start-booth.sh` on macOS or Linux. It opens the game and the wall.
 
-- Main screen: `dist/index.html`.
-- Second screen: the same file with `#wall` at the end of the address. It shows today's top duelists (wins against the CPU first, then the score margin, then sharp moves), today's pages and stats, and updates live after every match (both windows share the browser's local storage). No network is needed.
-- Nobody playing: the start screen shows two computer fighters dueling nonstop.
-- A player who walks away is dropped after 3 frozen clashes and the game resets.
+[BOOTH.md](BOOTH.md) is the one-page guide for booth staff: setup, keys and what to do if something goes wrong.
+
+The start screen shows two computer fighters while nobody plays. If a player walks away, the game resets by itself. The wall updates after every match and starts empty each day.
 
 ## Architecture
 
-Strict TypeScript, drawn on one Canvas 2D with our own comic drawing kit. Vite packs the code and the font into a single offline file. There is no game engine and nothing is loaded at runtime. Vitest runs the tests, with fast-check for the rules that must always hold.
+The game is strict TypeScript drawn on a 2D canvas. It uses no game engine and no runtime libraries. Vite packs the code and the font into one file, `dist/index.html`, which works offline.
 
-The game shows one screen at a time. `src/game.ts` switches between them and passes each one time, input and a canvas to draw on.
+| Folder | What it holds |
+|---|---|
+| `src/core/` | Rules, match flow, computer player and ranking. No drawing and no browser code. The same seed and the same picks always give the same match. |
+| `src/render/` | The comic look: colours, halftone dots, sound words, fighters and the comic page. |
+| `src/screens/` | One class per screen, from the start screen to the wall. |
+| `src/input/` | Keyboard, touch, mouse and gamepad. |
+| `src/audio/` | All sounds, made in code with Web Audio. |
+| `src/storage/` | Today's matches, saved in the browser. |
 
-- `src/core/`: the rules, match flow, computer opponent and today's ranking. No drawing and no browser code. The same seed always gives the same match.
-- `src/render/`: how things look: colours, halftone dots, sound words, fighters, scenery and the comic page.
-- `src/screens/`: one class per screen: start screen demo (`attract`), rules and countdown (`start`), `match`, `name`, `page`, `wall` and `book`.
-- `src/input/`: turns keys, taps and gamepad buttons into game actions.
-- `src/audio/`: all sounds, made live with Web Audio.
-- `src/storage/`: saves today's matches in the browser, or in memory when the browser blocks it.
-- `src/main.ts`: starts it all in the browser: canvas size, frame loop, input and the `#wall` screen.
-
-## Commands
-
-Needs Node 22.18 or newer.
-
-```
-npm install         # once
-npm run dev         # play it with live reload
-npm run build       # build dist/index.html
-npm run preview     # open the built file on a local server
-npm test            # all tests, with 40 minutes of simulated booth traffic
-npm run soak        # only the booth traffic
-npm run test:e2e    # plays the built game in Google Chrome (about 6 minutes)
-npm run booth-test  # 30 minutes of real-time booth traffic in Google Chrome, with the game and the wall
-npm run typecheck   # TypeScript
-npm run lint        # ESLint
-npm run format      # Prettier
-npm run shots       # screenshots of every screen into shots/
-npm run balance     # thousands of simulated matches against each CPU style
-```
+`src/game.ts` switches between the screens. `src/main.ts` connects the game to the browser.
 
 ## Development
 
-Open the project folder in WebStorm and run `npm install` once. The run configurations are saved with the project in `.idea/runConfigurations`, so they are already in the run menu:
+You need Node 22.18 or newer. Open the folder in WebStorm and run `npm install` once. The run configurations are saved with the project:
 
 | Run configuration | What it does |
 |---|---|
-| Dev server | the game with live reload, on http://localhost:5173 |
-| Debug dev server in Chrome | opens the dev server in Chrome with breakpoints. Start Dev server first, then press Debug |
-| Build | builds `dist/index.html` |
-| Play in Chrome | opens the built game |
-| Wall screen in Chrome | opens the built game's second screen (`#wall`) |
-| Unit tests | all Vitest tests except the Chrome tests |
-| Booth soak | only the 40 minutes of simulated booth traffic |
-| Chrome tests | builds the game and tests it in Google Chrome, about 6 minutes |
+| Dev server | Runs the game with live reload on http://localhost:5173 |
+| Debug dev server in Chrome | Opens the running dev server in Chrome with breakpoints |
+| Build | Builds `dist/index.html` |
+| Play in Chrome | Opens the built game |
+| Wall screen in Chrome | Opens the built wall |
+| Unit tests | Runs all tests that need no browser |
+| Booth soak | Simulates 40 minutes of booth traffic |
+| Chrome tests | Builds the game and tests it in Google Chrome, about 6 minutes |
 
-What the tests cover:
+The same work from a terminal:
 
-- `tests/unit/`: the rules, match flow, duel timing, ranking, saves and input, one part at a time.
-- `tests/property/`: rules that must hold for any moves and any seed, tried with many random matches.
-- `tests/headless/`: the whole game without a browser: today's board, the wall and book, and the booth soak.
-- `tests/e2e/`: the built game in the installed Google Chrome. Each test also fails on any console error.
-  - `start`: any key opens the start screen, and the match starts after 5 seconds.
-  - `match`: a full match with `A`, `S` and `D`, the name and the comic page. `J`, `K` and `L` do nothing.
-  - `wall`: names on the board, opening the book, turning its pages and closing it.
-  - `safety`: `Esc` goes back to the start screen from everywhere (from the book, first to the wall).
-  - `offline`: the game asks the network for nothing but its own file.
-  - `speed`: at least 50 frames per second during a match.
-  - `wide`: at 1536x730 the duel fills the width and the other screens stay in the middle.
+```
+npm run dev         # play with live reload
+npm run build       # build dist/index.html
+npm run preview     # open the built file on a local server
+npm test            # all tests that need no browser, booth soak included
+npm run soak        # only the booth soak
+npm run test:e2e    # tests of the built game in Google Chrome
+npm run booth-test  # 30 minutes of real-time booth traffic in Google Chrome
+npm run typecheck   # TypeScript
+npm run lint        # ESLint
+npm run format      # Prettier
+npm run shots       # screenshots of the game into shots/
+npm run balance     # thousands of matches against each computer style
+```
 
-`npm run booth-test` is separate because it takes about 33 minutes. It opens the game and the wall in two windows of one Chrome and sends players who finish, walk away or get reset, while others read the book on the wall. Every minute it logs frames per second, memory, storage and saved matches. Then it moves the clock to the next day and checks that the wall starts empty. `BOOTH_MINUTES=3 npm run booth-test` makes a short trial.
+- `tests/unit/` checks one part at a time.
+- `tests/property/` checks rules that must hold for any moves and any seed, using fast-check.
+- `tests/headless/` plays the whole game without a browser.
+- `tests/e2e/` plays the built game in Google Chrome. It covers a full match, the wall, offline play and speed.
 
-The Chrome tests run without a window. To watch them, run `SHOW_CHROME=1 npm run test:e2e` and keep that window visible: Chrome stops drawing a minimised one.
+GitHub Actions runs every check on each push to `main`, except the 30-minute booth test. When they pass, it puts the game on GitHub Pages.
 
-## Credits
+## How JetBrains tools were used
 
-Bangers font by Vernon Adams, SIL Open Font License (`assets/OFL-Bangers.txt`).
+- WebStorm is the project's IDE. Its shared run configurations start the game, debug it in Chrome, build it and run the tests.
+- JetBrains Air is where I gave the coding agent its tasks and reviewed its changes.
+- Claude Agent in Air wrote code from those tasks. It split the game into typed modules, wrote the tests, and built the booth launchers and the GitHub workflows. The project rules it follows are in [.junie/AGENTS.md](.junie/AGENTS.md).
+
+## Credits and licence
+
+- The font is [Bangers](https://github.com/googlefonts/bangers), copyright 2010 The Bangers Project Authors, under the [SIL Open Font License 1.1](assets/OFL-Bangers.txt).
+- The art is drawn in code and the sounds are made in code, all for this game.
+- The code is under the [MIT licence](LICENSE).

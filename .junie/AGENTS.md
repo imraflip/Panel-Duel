@@ -12,12 +12,14 @@ A three-button comic sword duel for the Cloud9 x JetBrains booth. One player (Bl
 - src/game.ts: switches screens, runs update and draw. No browser code.
 - src/main.ts: browser start-up: canvas, letterboxing, frame loop, input, #wall mode.
 - .github/workflows/ci.yml: every check on GitHub, for pushes and pull requests to main.
+- .github/workflows/pages.yml: puts dist/ on GitHub Pages after CI passes on main.
 - .idea/runConfigurations: WebStorm's shared run menu.
 - index.html, vite.config.ts: the Vite build into one file, dist/index.html.
 - tests/unit, tests/property, tests/headless: Vitest tests. headless/ plays the whole game without a browser.
 - tests/e2e: browser tests of dist/index.html in Google Chrome. support/ starts Chrome, talks to it and reads what the game draws.
 - booth/: launchers that open the game and the wall in Google Chrome. BOOTH.md is the guide for booth staff.
 - scripts/: screenshots and balance runs.
+- docs/: the two screenshots in README.md.
 
 Local imports end in .ts, so node can run the scripts without a build.
 
