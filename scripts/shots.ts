@@ -110,7 +110,7 @@ function match(): void {
 function board(): void {
   const b = openBooth(33);
   const pick = randomPicks();
-  ['RAFLIPERMANA', 'ZED', 'KIM', null].forEach((name, i) => {
+  ['RAFLIPERMANA', 'NOVA', 'KIM', null].forEach((name, i) => {
     b.playMatch(i % 2 ? 0.25 : 0.1, pick);
     if (i === 0) {
       b.type('RAFLI');

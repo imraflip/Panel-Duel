@@ -24,3 +24,10 @@ test('the wall shows the names, and its pages open as a book', async ({ open }) 
   await game.press('KeyP');
   await game.see(ATTRACT);
 });
+
+test('#wall at the end of the address opens the second screen', async ({ open }) => {
+  const game = await open({ save, wall: true });
+  for (const { name } of save.matches) await game.see(name ?? '');
+  await game.see(WALL_OPEN);
+  expect(await game.has(ATTRACT)).toBe(false);
+});

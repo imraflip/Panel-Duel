@@ -130,7 +130,7 @@ export class BookScreen implements Screen {
     g.fillStyle = PAPER;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    const help = '   ·   ARROW KEYS TURN THE PAGES   ·   ESC TO CLOSE';
+    const help = '.  ARROW KEYS TURN THE PAGES.  ESC TO CLOSE.';
     g.fillText('PAGE ' + shown + ' OF ' + n + help, W / 2, top + h + 52);
     g.textAlign = 'left';
     chip(ctx, g, W - 70 - 190, 14, 'CLOSE (ESC)', () => ctx.control.go({ to: 'wall' }));

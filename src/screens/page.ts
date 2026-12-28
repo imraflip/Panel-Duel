@@ -61,9 +61,9 @@ export class PageScreen implements Screen {
     g.restore();
     g.textBaseline = 'alphabetic';
     sfx(g, resultTitle(m.winner), 560, 250, 150, { rot: -0.06 });
-    caption(g, 'YOU ' + m.score[0] + ' - ' + m.score[1] + ' CPU · ISSUE #' + m.issue, 170, 360, { size: 50 });
+    caption(g, 'YOU ' + m.score[0] + ' - ' + m.score[1] + ' CPU, ISSUE #' + m.issue, 170, 360, { size: 50 });
     const rank = rankList(ctx.today()).findIndex((r) => r.issue === m.issue) + 1;
-    const who = m.name && m.name !== '???' ? m.name + ' · ' : '';
+    const who = m.name && m.name !== '???' ? m.name + ': ' : '';
     caption(g, who + (rank ? 'RANK #' + rank + ' TODAY' : "ON TODAY'S BOARD"), 170, 455, { size: 40, bg: PAPER });
     caption(g, 'YOUR PAGE IS ON THE WALL', 170, 535, { size: 34, bg: PAPER, rot: 0.01 });
     if (t > 1.2) {

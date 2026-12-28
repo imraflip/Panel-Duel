@@ -87,7 +87,7 @@ export class NameScreen implements Screen {
     const { score, sharp, winner } = this.match;
     const { text } = this;
     sfx(g, resultTitle(winner), W / 2, 170, 150, { rot: -0.04 });
-    centerCaption(g, 'YOU ' + score[0] + ' - ' + score[1] + ' CPU · SHARP MOVES: ' + sharp, W / 2, 300, { size: 44 });
+    centerCaption(g, 'YOU ' + score[0] + ' - ' + score[1] + ' CPU.  SHARP MOVES: ' + sharp, W / 2, 300, { size: 44 });
     centerCaption(g, "TYPE YOUR NAME FOR TODAY'S BOARD", W / 2, 400, { size: 48, bg: PAPER, rot: 0.01 });
     const bw = 980;
     const bh = 190;

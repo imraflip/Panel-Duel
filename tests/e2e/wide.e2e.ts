@@ -40,14 +40,14 @@ async function expectCentred(game: GameTab, texts: string[]): Promise<void> {
 test('at 1536x730 the duel fills the width and the other screens stay centred', async ({ open }) => {
   const game = await open({ width: WIDE, height: HEIGHT });
   await game.press('KeyA');
-  await expectCentred(game, [START, 'YOU ARE BLUE', 'CPU · *']);
+  await expectCentred(game, [START, 'YOU ARE BLUE', 'CPU: *']);
 
   // The start of the wait for NOW!, when nothing shakes.
   await game.see('PICK RIGHT AFTER*');
   const [normal, wide] = await both(game, async () => ({
     panel: await game.run(() => window.spy.panel),
     you: await game.find('YOU'),
-    cpu: await game.find('CPU · *'),
+    cpu: await game.find('CPU: *'),
     strip: await game.find('YOUR PAGE SO FAR'),
     sheet: await game.find('STRIKE BEATS DASH'),
     moves: await game.find('GUARD'),

@@ -118,7 +118,7 @@ export class GameTab {
 
   private listen(url: string): void {
     // Chrome itself asks every site for this icon; the game does not.
-    const icon = url + 'favicon.ico';
+    const icon = new URL('/favicon.ico', url).href;
     const on = (method: string, use: (p: Params) => void): void =>
       this.chrome.on(method, (params, session) => {
         if (session === this.session) use(params);

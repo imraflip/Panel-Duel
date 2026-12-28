@@ -103,7 +103,7 @@ export class MatchScreen implements Screen {
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillStyle = INK;
-    g.fillText('YOU ' + score[0] + ' - ' + score[1] + ' CPU   ·   YOUR COMIC PAGE IS COMING...', 0, 0);
+    g.fillText('YOU ' + score[0] + ' - ' + score[1] + ' CPU.  YOUR COMIC PAGE IS COMING...', 0, 0);
     g.restore();
   }
 }

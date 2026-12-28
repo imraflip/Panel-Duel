@@ -10,7 +10,7 @@ export const CHAPTERS: readonly Chapter[] = [
     clashes: 4,
     feints: 0,
     flash: 0.75,
-    rule: 'STRIKE BEATS DASH · DASH BEATS GUARD · GUARD BEATS STRIKE',
+    rule: 'STRIKE BEATS DASH. DASH BEATS GUARD. GUARD BEATS STRIKE.',
   },
   {
     id: 'train',

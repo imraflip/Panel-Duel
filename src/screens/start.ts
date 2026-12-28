@@ -88,9 +88,9 @@ export class StartScreen implements Screen {
       bg: PAPER,
       rot: 0.01,
     });
-    centerCaption(g, '3 CHAPTERS · 12 CLASHES · MOST POINTS WINS', W / 2, 680, { size: 32, rot: -0.01 });
-    this.drawCard(g, 0, 'YOU ARE BLUE', 'YOUR KEYS: A · S · D');
-    this.drawCard(g, 1, 'CPU · ' + STYLES[this.cpu].label, STYLE_HINT[this.cpu]);
+    centerCaption(g, '3 CHAPTERS, 12 CLASHES. MOST POINTS WINS.', W / 2, 680, { size: 32, rot: -0.01 });
+    this.drawCard(g, 0, 'YOU ARE BLUE', 'YOUR KEYS: A, S, D');
+    this.drawCard(g, 1, 'CPU: ' + STYLES[this.cpu].label, STYLE_HINT[this.cpu]);
     // countdown badge between the cards
     const pop = 1 + 0.25 * Math.max(0, (this.left % 1) - 0.75) * 4;
     g.save();

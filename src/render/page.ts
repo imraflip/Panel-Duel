@@ -109,7 +109,7 @@ export function pageLayout(n: number, seed: number): Point[][] {
 
 function sideName(m: MatchRecord, side: Side): string {
   const { cpu } = m.sides[side];
-  if (cpu) return 'CPU · ' + STYLES[cpu].label;
+  if (cpu) return 'CPU ' + STYLES[cpu].label;
   return m.sides[1 - side].cpu ? m.name || 'PLAYER' : 'P' + (side + 1);
 }
 
@@ -146,7 +146,7 @@ export function renderPage(g: Ctx, m: MatchRecord): void {
           wy: 0.2,
           wsize: b.h * (last ? 0.24 : 0.22),
         });
-        caption(gg, 'CLASH ' + rec.n + ' · ' + rec.caption, b.x + 18, b.y + b.h - (last ? 70 : 54), {
+        caption(gg, 'CLASH ' + rec.n + ': ' + rec.caption, b.x + 18, b.y + b.h - (last ? 70 : 54), {
           size: last ? 28 : 22,
           bg: PAPER,
           rot: 0.01,
@@ -171,9 +171,9 @@ export function renderPage(g: Ctx, m: MatchRecord): void {
   g.fillStyle = INK;
   g.font = font(30);
   g.textBaseline = 'alphabetic';
-  g.fillText('BLUE: ' + sideName(m, 0) + '   ·   RED: ' + sideName(m, 1), 50, 1360);
+  g.fillText('BLUE: ' + sideName(m, 0) + '  VS  RED: ' + sideName(m, 1), 50, 1360);
   g.textAlign = 'right';
-  g.fillText('SHARP MOVES ' + m.sharp + '  ·  BEST STREAK ' + m.bestStreak, PW - 50, 1360);
+  g.fillText('SHARP MOVES ' + m.sharp + ',  BEST STREAK ' + m.bestStreak, PW - 50, 1360);
   g.font = font(24);
   g.fillStyle = 'rgba(13,11,16,0.6)';
   g.fillText('FIND THIS PAGE ON THE BOOTH WALL', PW - 50, 1404);
@@ -200,7 +200,7 @@ function drawTitle(g: Ctx, m: MatchRecord): void {
   g.fillStyle = PAPER;
   g.textAlign = 'right';
   g.textBaseline = 'alphabetic';
-  g.fillText('ISSUE #' + m.issue + ' · PLAYER vs CPU', PAGE_WIDTH - 70, 104);
+  g.fillText('ISSUE #' + m.issue + ': PLAYER vs CPU', PAGE_WIDTH - 70, 104);
   g.fillText(m.dateLabel || 'BOOTH EDITION', PAGE_WIDTH - 70, 158);
   g.textAlign = 'left';
 }

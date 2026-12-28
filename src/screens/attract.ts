@@ -90,7 +90,7 @@ export class AttractScreen implements Screen {
     g.textBaseline = 'middle';
     g.fillText('PRESS ANY KEY TO PLAY', 0, -20);
     g.font = font(32);
-    g.fillText('YOU VS THE CPU · 3 KEYS · ABOUT 2 MINUTES', 0, 34);
+    g.fillText('BEAT THE CPU WITH 3 KEYS. ABOUT 2 MINUTES.', 0, 34);
     g.restore();
   }
 }

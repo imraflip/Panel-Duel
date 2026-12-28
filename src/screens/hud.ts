@@ -32,7 +32,7 @@ export function drawHud(g: Ctx, ctx: GameContext, stage: Stage): void {
     const { cpu } = sides[side];
     const scored = phase === 'reveal' && result?.winner === side;
     plate(g, side ? W - 630 : 70, side, ctx.time, {
-      name: cpu ? 'CPU · ' + STYLES[cpu].label : 'YOU',
+      name: cpu ? 'CPU: ' + STYLES[cpu].label : 'YOU',
       score: match.score[side],
       meter: match.meter[side],
       ready: match.superReady(side),
@@ -154,7 +154,7 @@ function drawTitle(g: Ctx, W: number, stage: Stage, frozen: boolean): void {
   g.fillText(title, 0, 0);
   g.font = font(30);
   g.fillStyle = PAPER;
-  g.fillText('CHAPTER ' + (chapter + 1) + ' · ' + m.chapters[chapter].name, 0, 50);
+  g.fillText('CHAPTER ' + (chapter + 1) + ': ' + m.chapters[chapter].name, 0, 50);
   g.restore();
 }
 

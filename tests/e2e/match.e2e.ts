@@ -32,7 +32,7 @@ test('a full match: every clash is shown, then the name and the comic page', { t
   expect(await game.run(() => [window.spy.fullscreenCalls, !!document.fullscreenElement])).toEqual([0, false]);
   await game.press('Enter');
   await game.see(PAGE);
-  await game.see('FLIP 7 DUE · RANK #1 TODAY');
+  await game.see('FLIP 7 DUE: RANK #1 TODAY');
 
   const { matches } = await game.saved();
   expect(matches.map((m) => m.name)).toEqual(['FLIP 7 DUE']);
