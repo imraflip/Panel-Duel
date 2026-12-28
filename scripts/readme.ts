@@ -1,0 +1,157 @@
+// Draws the pictures of README.md into docs/ with the game's own art.
+//   npm run readme-art
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { GlobalFonts, createCanvas, type Canvas } from '@napi-rs/canvas';
+import { describe } from '../src/core/match.ts';
+import { COUNTER, MOVES, resolve } from '../src/core/moves.ts';
+import { rng } from '../src/core/rng.ts';
+import type { Lock, Move } from '../src/core/types.ts';
+import { caption, halftone, logo, panel } from '../src/render/comic.ts';
+import { scene, specFor, type SceneSpec } from '../src/render/scene.ts';
+import { BLUE, INK, LABEL, YELLOW, font, type Ctx } from '../src/render/theme.ts';
+import { Booth } from '../tests/headless/booth.ts';
+
+const OUT = fileURLToPath(new URL('../docs/', import.meta.url));
+const FONT = fileURLToPath(new URL('../assets/bangers-latin-400-normal.woff2', import.meta.url));
+
+const context = (canvas: Canvas): Ctx => canvas.getContext('2d') as unknown as Ctx;
+
+function save(name: string, canvas: Canvas): void {
+  writeFileSync(OUT + name + '.png', canvas.toBuffer('image/png'));
+  console.log(name);
+}
+
+function draw(name: string, w: number, h: number, paint: (g: Ctx) => void): void {
+  const canvas = createCanvas(w, h);
+  paint(context(canvas));
+  save(name, canvas);
+}
+
+function clash(win: Move, lose: Move): SceneSpec {
+  const a: Lock = { move: win, t: 0.3, sharp: false };
+  const b: Lock = { move: lose, t: 0.3, sharp: false };
+  const res = resolve(a, b);
+  return specFor({ a, b, res, word: describe(res).word, chapter: 0 });
+}
+
+function banner(): void {
+  const spec = clash('strike', 'dash');
+  // The fighters stand on both sides of the name.
+  spec.f[0].x = 0.15;
+  spec.f[1].x = 0.85;
+  spec.ix = 0.5;
+  spec.iy = 0.62;
+  draw('banner', 1600, 640, (g) => {
+    g.fillStyle = INK;
+    g.fillRect(0, 0, 1600, 640);
+    halftone(g, 0, 0, 1600, 640, '#1d1a26', { step: 18 });
+    panel(
+      g,
+      [
+        [40, 48],
+        [1564, 26],
+        [1540, 598],
+        [62, 616],
+      ],
+      (p, box) => scene(p, box, spec, { dot: 15, lines: 90, seed: 4 }),
+    );
+    logo(g, 800, 420, 190);
+  });
+}
+
+// One picture for each move: what it beats, and its key.
+function rule(win: Move, lose: Move, key: string): void {
+  draw('rule-' + win, 640, 480, (g) => {
+    panel(
+      g,
+      [
+        [10, 16],
+        [628, 8],
+        [620, 392],
+        [16, 400],
+      ],
+      (p, box) => scene(p, box, clash(win, lose), { word: true, dot: 11, lines: 60, wsize: 88, wy: 0.2, seed: 4 }),
+    );
+    g.fillStyle = BLUE;
+    g.fillRect(34, 372, 92, 92);
+    g.lineWidth = 6;
+    g.strokeStyle = INK;
+    g.strokeRect(34, 372, 92, 92);
+    g.fillStyle = INK;
+    g.font = font(72);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(key, 80, 422);
+    g.textAlign = 'left';
+    caption(g, LABEL[win] + ' BEATS ' + LABEL[lose], 140, 392, { size: 48, rot: 0.001 });
+  });
+}
+
+// A caption box from the game, cut to size on a clear background.
+function sign(name: string, text: string, size: number, bg: string): void {
+  const measure = context(createCanvas(1, 1));
+  measure.font = font(size);
+  const w = Math.ceil(measure.measureText(text).width) + 60;
+  draw(name, w, size + 56, (g) => caption(g, text, 8, 20, { size, bg, rot: -0.012 }));
+}
+
+// Six players, one after another: a super win from the first match, then the wall.
+function screens(): void {
+  const big = createCanvas(1920, 1080);
+  const shot = (name: string): void => {
+    const g = context(big);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    booth.game.draw(g);
+    const small = createCanvas(1280, 720);
+    const s = small.getContext('2d');
+    s.imageSmoothingQuality = 'high';
+    s.drawImage(big, 0, 0, 1280, 720);
+    save(name, small);
+  };
+  const booth = new Booth({ seed: 42, makeCanvas: (w, h) => createCanvas(w, h) as unknown as HTMLCanvasElement });
+  const random = rng(7);
+  let taken = false;
+  ['INKY', 'NOVA', 'PIXEL', 'MANGO', 'COMET', 'BISCUIT'].forEach((name, i) => {
+    booth.key('KeyA');
+    booth.until(
+      () => booth.screen === 'name',
+      () => {
+        if (booth.screen !== 'match') return;
+        const d = booth.duel;
+        if (d.phase === 'flash' && d.t > 0.2 && d.t < d.flashDur) {
+          const red = d.plans[1]?.move;
+          booth.move(red && random() < 0.65 - i * 0.07 ? COUNTER[red] : MOVES[Math.floor(random() * 3)]);
+        }
+        const { result } = d;
+        const good = result?.super && result.winner === 0 && result.kind === 'guardWins' && d.match.meter[1] < 3;
+        if (!taken && good && d.phase === 'reveal' && d.t > 1.3) {
+          taken = true;
+          shot('match');
+        }
+      },
+    );
+    booth.type(name);
+    booth.key('Enter');
+    booth.step(3);
+    booth.key('Escape');
+  });
+  booth.key('KeyP');
+  booth.step(0.1);
+  shot('wall');
+}
+
+GlobalFonts.registerFromPath(FONT, 'Bangers');
+mkdirSync(OUT, { recursive: true });
+banner();
+rule('strike', 'dash', 'A');
+rule('guard', 'strike', 'S');
+rule('dash', 'guard', 'D');
+sign('play', 'PLAY NOW', 84, YELLOW);
+sign('title-how', 'HOW TO PLAY', 56, YELLOW);
+sign('title-booth', 'BOOTH SETUP', 56, YELLOW);
+sign('title-architecture', 'ARCHITECTURE', 56, YELLOW);
+sign('title-development', 'DEVELOPMENT', 56, YELLOW);
+sign('title-jetbrains', 'HOW JETBRAINS TOOLS WERE USED', 56, YELLOW);
+sign('title-credits', 'CREDITS AND LICENCE', 56, YELLOW);
+screens();

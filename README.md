@@ -1,10 +1,10 @@
-# Panel Duel
+<h1><img src="docs/banner.png" alt="Panel Duel"></h1>
 
 [![CI](https://github.com/imraflip/Panel-Duel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imraflip/Panel-Duel/actions/workflows/ci.yml)
 
 A three-button sword duel for the Cloud9 x JetBrains booth that draws your match as a comic page.
 
-**[Play now](https://imraflip.github.io/Panel-Duel/)**
+<p><a href="https://imraflip.github.io/Panel-Duel/"><img src="docs/play.png" alt="Play now" height="70"></a></p>
 
 It runs in the browser. A match takes about 100 seconds. The [wall](https://imraflip.github.io/Panel-Duel/#wall) is the booth's second screen: open it in another window of the same browser and your page appears there after your match.
 
@@ -12,15 +12,17 @@ It runs in the browser. A match takes about 100 seconds. The [wall](https://imra
 
 ![The wall: today's top duelists and today's comic pages](docs/wall.png)
 
-## How to play
+<h2><img src="docs/title-how.png" alt="How to play" height="56"></h2>
 
 You are Blue. The computer is Red. Press any key to start.
 
-| Key | Move | Beats |
-|---|---|---|
-| **A** | Strike | Dash |
-| **S** | Guard | Strike |
-| **D** | Dash | Guard |
+Your keys are A (strike), S (guard) and D (dash).
+
+<p>
+<img src="docs/rule-strike.png" alt="A: strike beats dash" width="32%">
+<img src="docs/rule-guard.png" alt="S: guard beats strike" width="32%">
+<img src="docs/rule-dash.png" alt="D: dash beats guard" width="32%">
+</p>
 
 You can also tap or click the move tiles, or use a gamepad (left, bottom and right face buttons).
 
@@ -38,7 +40,7 @@ Red plays one of three styles: Aggro loves to strike, Patient loves to guard, an
 
 After the match, type your name to join today's board.
 
-## Booth setup
+<h2><img src="docs/title-booth.png" alt="Booth setup" height="56"></h2>
 
 The booth needs one computer with Google Chrome, two screens and no internet. Download this repository, then run `booth/start-booth.bat` on Windows, or `booth/start-booth.sh` on macOS or Linux. It opens the game and the wall.
 
@@ -46,7 +48,7 @@ The booth needs one computer with Google Chrome, two screens and no internet. Do
 
 The start screen shows two computer fighters while nobody plays. If a player walks away, the game resets by itself. The wall updates after every match and starts empty each day.
 
-## Architecture
+<h2><img src="docs/title-architecture.png" alt="Architecture" height="56"></h2>
 
 The game is strict TypeScript drawn on a 2D canvas. It uses no game engine and no runtime libraries. Vite packs the code and the font into one file, `dist/index.html`, which works offline.
 
@@ -61,7 +63,7 @@ The game is strict TypeScript drawn on a 2D canvas. It uses no game engine and n
 
 `src/game.ts` switches between the screens. `src/main.ts` connects the game to the browser.
 
-## Development
+<h2><img src="docs/title-development.png" alt="Development" height="56"></h2>
 
 You need Node 22.18 or newer. Open the folder in WebStorm and run `npm install` once. The run configurations are saved with the project:
 
@@ -90,6 +92,7 @@ npm run typecheck   # TypeScript
 npm run lint        # ESLint
 npm run format      # Prettier
 npm run shots       # screenshots of the game into shots/
+npm run readme-art  # the pictures of this page into docs/
 npm run balance     # thousands of matches against each computer style
 ```
 
@@ -100,13 +103,13 @@ npm run balance     # thousands of matches against each computer style
 
 GitHub Actions runs every check on each push to `main`, except the 30-minute booth test. When they pass, it puts the game on GitHub Pages.
 
-## How JetBrains tools were used
+<h2><img src="docs/title-jetbrains.png" alt="How JetBrains tools were used" height="56"></h2>
 
 - WebStorm is the project's IDE. Its shared run configurations start the game, debug it in Chrome, build it and run the tests.
 - JetBrains Air is where I gave the coding agent its tasks and reviewed its changes.
 - Claude Agent in Air wrote code from those tasks. It split the game into typed modules, wrote the tests, and built the booth launchers and the GitHub workflows. The project rules it follows are in [.junie/AGENTS.md](.junie/AGENTS.md).
 
-## Credits and licence
+<h2><img src="docs/title-credits.png" alt="Credits and licence" height="56"></h2>
 
 - The font is [Bangers](https://github.com/googlefonts/bangers), copyright 2010 The Bangers Project Authors, under the [SIL Open Font License 1.1](assets/OFL-Bangers.txt).
 - The art is drawn in code and the sounds are made in code, all for this game.

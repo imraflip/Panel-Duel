@@ -12,6 +12,7 @@
     "booth-test": "vite build && vitest run --config vitest.booth.config.ts",
     "balance": "node scripts/balance.ts",
     "shots": "node scripts/shots.ts",
+    "readme-art": "node scripts/readme.ts",
     "dev": "vite",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

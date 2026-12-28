@@ -19,7 +19,7 @@ A three-button comic sword duel for the Cloud9 x JetBrains booth. One player (Bl
 - tests/e2e: browser tests of dist/index.html in Google Chrome. support/ starts Chrome, talks to it and reads what the game draws.
 - booth/: launchers that open the game and the wall in Google Chrome. BOOTH.md is the guide for booth staff.
 - scripts/: screenshots and balance runs.
-- docs/: the two screenshots in README.md.
+- docs/: the pictures in README.md, made by scripts/readme.ts.
 
 Local imports end in .ts, so node can run the scripts without a build.
 
@@ -33,6 +33,7 @@ Local imports end in .ts, so node can run the scripts without a build.
 - npm run booth-test: build, then 30 minutes of real-time booth traffic in Chrome, with the game and the wall in two windows. BOOTH_MINUTES=3 makes a short trial
 - npm run typecheck, npm run lint, npm run format: TypeScript, ESLint, Prettier
 - npm run shots: screenshots into shots/ (npm run shots -- book for one group)
+- npm run readme-art: draws the pictures of README.md into docs/ again
 - npm run balance: thousands of simulated matches against each CPU style
 
 ## Rules for every change
