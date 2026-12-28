@@ -206,7 +206,7 @@ function drawMoves(g: Ctx, ctx: GameContext, stage: Stage): void {
       g.fillRect(x, y, w, h);
     }
     g.restore();
-    ctx.buttons.push({ x, y, w, h, act: () => ctx.control.input({ type: 'move', move }) });
+    ctx.buttons.push({ x, y: y - bump, w, h: h + bump, act: () => ctx.control.input({ type: 'move', move }) });
   });
 }
 

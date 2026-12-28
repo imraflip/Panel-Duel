@@ -17,7 +17,7 @@ export function ignoresKey(e: Pick<KeyboardEvent, 'repeat' | 'ctrlKey' | 'metaKe
 export function keyAction(code: string, key: string, mode: KeyMode): Action | null {
   if (mode === 'name') return nameAction(code, key);
   if (code === 'KeyF') return { type: 'fullscreen' };
-  if (mode === 'book') return bookAction(code);
+  if (mode === 'book') return SYSTEM_KEY.test(code) ? null : bookAction(code);
   if (code === 'KeyM') return { type: 'sound' };
   if (code === 'KeyP') return { type: 'wall' };
   if (code === 'Escape') return { type: 'back' };

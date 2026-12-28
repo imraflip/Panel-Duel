@@ -41,6 +41,14 @@ describe('keyboard', () => {
     expect(keyAction('KeyA', 'a', 'book')).toEqual({ type: 'none' });
   });
 
+  test('book mode leaves function keys to the browser', () => {
+    for (const code of ['F5', 'F11']) expect(keyAction(code, code, 'book')).toBe(null);
+    expect(keyAction('Backspace', '', 'book')).toEqual({ type: 'back' });
+    expect(keyAction('Escape', 'Escape', 'book')).toEqual({ type: 'back' });
+    const shifted = { repeat: false, ctrlKey: false, metaKey: false, altKey: false, shiftKey: true };
+    expect(ignoresKey(shifted)).toBe(false);
+  });
+
   test('held keys and shortcuts are ignored', () => {
     const plain = { repeat: false, ctrlKey: false, metaKey: false, altKey: false };
     expect(ignoresKey(plain)).toBe(false);
@@ -66,6 +74,39 @@ describe('gamepad', () => {
       { type: 'move', move: 'guard' },
     ]);
     expect(input.poll([])).toEqual([]);
+  });
+
+  test('button history stays with its slot when earlier controllers disconnect', () => {
+    const held = new GamepadInput();
+    expect(held.poll([pad(), pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
+    expect(held.poll([null, pad(2)])).toEqual([]);
+
+    const newlyPressed = new GamepadInput();
+    expect(newlyPressed.poll([pad(2), pad()])).toEqual([{ type: 'move', move: 'strike' }]);
+    expect(newlyPressed.poll([null, pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
+  });
+
+  test('disconnected slots forget held buttons, including after the array shrinks', () => {
+    const input = new GamepadInput();
+    expect(input.poll([pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
+    expect(input.poll([])).toEqual([]);
+    expect(input.poll([pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
+  });
+
+  test('sparse slots keep independent history across disconnect and reconnect', () => {
+    const input = new GamepadInput();
+    expect(input.poll([null, pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
+    expect(input.poll([null, pad(2)])).toEqual([]);
+    expect(input.poll([null])).toEqual([]);
+    expect(input.poll([null, pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
+  });
+
+  test('only the first two connected slots play, but later slots keep button history', () => {
+    const input = new GamepadInput();
+    expect(input.poll([pad(), pad(), pad(2)])).toEqual([]);
+    expect(input.poll([null, pad(), pad(2)])).toEqual([]);
+    expect(input.poll([null, pad(), pad()])).toEqual([]);
+    expect(input.poll([null, pad(), pad(2)])).toEqual([{ type: 'move', move: 'strike' }]);
   });
 });
 

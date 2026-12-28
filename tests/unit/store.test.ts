@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { rankList } from '../../src/core/ranking.ts';
 import type { MatchRecord } from '../../src/core/types.ts';
+import { PAGE_HEIGHT, PAGE_WIDTH, renderPage } from '../../src/render/page.ts';
 import {
   MAX_MATCHES,
   SAVE_KEY,
@@ -15,15 +16,25 @@ import {
 } from '../../src/storage/store.ts';
 // Written by the game before the TypeScript version, with no schema version in it.
 import oldSave from '../fixtures/save-v1.json?raw';
+import { blankCanvas } from '../headless/blankCanvas.ts';
 
-const match = (issue: number): MatchRecord => ({
+const match = (issue: number, score: [number, number] = [5, 3]): MatchRecord => ({
   issue,
   day: '2026-12-21',
   dateLabel: 'MON 21 DEC 2026',
   sides: [{ cpu: null }, { cpu: 'aggro' }],
-  score: [5, 3],
+  score,
   winner: 0,
-  clashes: [],
+  clashes: [
+    {
+      n: 1,
+      a: { move: 'strike', t: 0.2, sharp: true },
+      b: { move: 'dash', t: 0.2, sharp: false },
+      res: { winner: 0, kind: 'strikeWins' },
+      word: 'KRAK!',
+      caption: 'STRIKE BEATS DASH',
+    },
+  ],
   sharp: 4,
   bestStreak: 2,
   humans: 1,
@@ -34,6 +45,13 @@ const withMatches = (n: number): SaveData => {
   let data = emptySave();
   for (let i = 1; i <= n; i++) data = addMatch(data, match(i));
   return data;
+};
+const pageText = (record: MatchRecord): string[] => {
+  const texts: string[] = [];
+  const g = blankCanvas(PAGE_WIDTH, PAGE_HEIGHT).getContext('2d') as CanvasRenderingContext2D;
+  g.fillText = ((text: string) => texts.push(text)) as typeof g.fillText;
+  renderPage(g, record);
+  return texts;
 };
 
 // Browser storage that holds at most `room` characters.
@@ -49,6 +67,20 @@ function fakeStorage(start: Record<string, string> = {}, room = Infinity) {
   return { items, storage };
 }
 
+function countWrites(storage: StorageLike) {
+  let writes = 0;
+  return {
+    storage: {
+      getItem: (key: string) => storage.getItem(key),
+      setItem: (key: string, value: string) => {
+        writes++;
+        storage.setItem(key, value);
+      },
+    } satisfies StorageLike,
+    writes: () => writes,
+  };
+}
+
 describe('old saves', () => {
   test('a save from before the TypeScript version reads unchanged', () => {
     const before = JSON.parse(oldSave);
@@ -58,6 +90,7 @@ describe('old saves', () => {
     expect(data).toEqual({ version: SCHEMA_VERSION, issue: 3, matches: before.matches });
     expect(data.matches.map((m) => m.name)).toEqual(['RAF', 'ZED 2', '???']);
     expect(rankList(data.matches)).toHaveLength(3);
+    data.matches.forEach((record) => expect(() => pageText(record)).not.toThrow());
     // Reading never rewrites it.
     expect(items.get('panelDuel.v1')).toBe(oldSave);
   });
@@ -79,6 +112,34 @@ describe('old saves', () => {
       expect(createLocalStore(fakeStorage({ [SAVE_KEY]: raw }).storage).load()).toEqual(emptySave());
     },
   );
+
+  test('filters unusable matches but retains optional and legacy-compatible fields', () => {
+    const partialClash = {
+      n: 1,
+      a: { move: 'strike', t: 0.2, sharp: true },
+      b: { move: 'dash', t: 0.2, sharp: false },
+      res: { winner: 0, kind: 'strikeWins' },
+      word: 'KRAK!',
+      caption: 'STRIKE BEATS DASH',
+    };
+    const optional: Record<string, unknown> = JSON.parse(JSON.stringify(match(3)));
+    delete optional.name;
+    delete optional.sharp;
+    delete optional.dateLabel;
+    optional.clashes = [partialClash];
+    const badBoard = { ...match(2), sides: [null, { cpu: 'aggro' }] };
+    const badPage = { ...match(4), clashes: [{ ...partialClash, res: null }] };
+    const raw = JSON.stringify({ issue: 4, matches: [match(1), null, badBoard, optional, badPage] });
+    const { items, storage } = fakeStorage({ [SAVE_KEY]: raw });
+
+    const loaded = createLocalStore(storage).load();
+    expect(issues(loaded)).toEqual([1, 3]);
+    expect(loaded.matches[1]).toEqual(optional);
+    expect(rankList(loaded.matches).map((m) => m.issue)).toEqual([1, 3]);
+    expect(pageText(loaded.matches[1])).toContain('SHARP MOVES 0,  BEST STREAK 2');
+    expect(pageText(loaded.matches[1]).some((text) => text.includes('undefined'))).toBe(false);
+    expect(items.get(SAVE_KEY)).toBe(raw);
+  });
 });
 
 describe('blocked storage', () => {
@@ -122,21 +183,68 @@ describe('blocked storage', () => {
     expect(JSON.parse(items.get(SAVE_KEY) ?? '')).toEqual(kept);
     expect(data.matches).toHaveLength(40);
   });
+
+  test('keeps halving through more than four writes until the newest match fits', () => {
+    const data = withMatches(40);
+    const newestOnly = { ...data, matches: [data.matches[39]] };
+    const { items, storage } = fakeStorage({}, JSON.stringify(newestOnly).length);
+    const counted = countWrites(storage);
+    const kept = createLocalStore(counted.storage).save(data);
+
+    expect(counted.writes()).toBe(6);
+    expect(kept).toEqual(newestOnly);
+    expect(JSON.parse(items.get(SAVE_KEY) ?? '')).toEqual(newestOnly);
+  });
+
+  test('writes a single-match save on the first attempt', () => {
+    const data = withMatches(1);
+    const { items, storage } = fakeStorage({}, JSON.stringify(data).length);
+    const counted = countWrites(storage);
+    expect(createLocalStore(counted.storage).save(data)).toEqual(data);
+    expect(counted.writes()).toBe(1);
+    expect(JSON.parse(items.get(SAVE_KEY) ?? '')).toEqual(data);
+  });
+
+  test('keeps the full save in memory when even a single match cannot be written', () => {
+    const data = withMatches(5);
+    const { items, storage } = fakeStorage({}, 0);
+    const counted = countWrites(storage);
+    const store = createLocalStore(counted.storage);
+    expect(store.save(data)).toBe(data);
+    expect(counted.writes()).toBe(3);
+    expect(items.has(SAVE_KEY)).toBe(false);
+    expect(store.load()).toBe(data);
+  });
 });
 
-describe('the 60-match cap', () => {
+describe('the 400-match cap', () => {
   test.each([
     ['browser storage', () => createLocalStore(fakeStorage().storage)],
     ['memory', createMemoryStore],
-  ])('%s keeps the newest 60', (_name, open) => {
+  ])('%s keeps 300 same-day matches and their leading player', (_name, open) => {
     const store = open();
-    for (let i = 1; i <= 75; i++) {
+    let data = emptySave();
+    for (let i = 1; i <= 300; i++) {
+      data = addMatch(data, match(i, i === 1 ? [5, 0] : [5, 3]));
+    }
+
+    const saved = store.save(data);
+    expect(saved.matches.filter((m) => m.day === '2026-12-21')).toHaveLength(300);
+    expect(rankList(saved.matches)[0].issue).toBe(1);
+  });
+
+  test.each([
+    ['browser storage', () => createLocalStore(fakeStorage().storage)],
+    ['memory', createMemoryStore],
+  ])('%s keeps the newest 400', (_name, open) => {
+    const store = open();
+    for (let i = 1; i <= 415; i++) {
       store.save(addMatch(store.load(), match(i)));
       expect(store.load().matches.length).toBe(Math.min(i, MAX_MATCHES));
     }
-    expect(MAX_MATCHES).toBe(60);
+    expect(MAX_MATCHES).toBe(400);
     expect(issues(store.load())[0]).toBe(16);
-    expect(issues(store.load())[59]).toBe(75);
-    expect(store.load().issue).toBe(75);
+    expect(issues(store.load())[399]).toBe(415);
+    expect(store.load().issue).toBe(415);
   });
 });

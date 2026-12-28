@@ -17,6 +17,26 @@ describe('captions', () => {
   test('flinching at a fake', () => {
     expect(clash(new Match(), flinched(), lock('dash')).caption).toBe('BLUE FLINCHED AT A FAKE! RED SCORES');
   });
+
+  test('a freeze and a flinch leave nobody struck', () => {
+    const frozen = lock(null);
+    const flinchedLock = flinched();
+    for (const [blue, red] of [
+      [frozen, flinchedLock],
+      [flinchedLock, frozen],
+    ] as const) {
+      const m = new Match();
+      const rec = clash(m, blue, red);
+      expect(rec.res).toEqual({ winner: null, kind: 'bothFlinch' });
+      expect(rec.caption).toBe('NOBODY STRUCK. NO POINT');
+      expect(m.score).toEqual([0, 0]);
+    }
+  });
+
+  test('double flinches and double freezes keep their captions', () => {
+    expect(clash(new Match(), flinched(), flinched()).caption).toBe('A FAKE FOOLED THEM BOTH. NO POINT');
+    expect(clash(new Match(), lock(null), lock(null)).caption).toBe('BOTH FROZE. NO POINT');
+  });
 });
 
 describe('match flow', () => {

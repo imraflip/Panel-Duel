@@ -157,13 +157,17 @@ export class Match {
       } else if (lock.sharp && lock.move) this.meter[i] = Math.min(METER_MAX, this.meter[i] + 1);
     });
 
+    const description = describe(res, n);
+    const mixedFreezeFlinch =
+      res.kind === 'bothFlinch' && !a.move && !b.move && Boolean(a.flinch) !== Boolean(b.flinch);
     const rec: ClashRecord = {
       n: n + 1,
       chapter: this.chapterOf(n + 1),
       a: { ...a },
       b: { ...b },
       res,
-      ...describe(res, n),
+      ...description,
+      caption: mixedFreezeFlinch ? 'NOBODY STRUCK. NO POINT' : description.caption,
       meterBefore,
       meterAfter: [...this.meter],
     };

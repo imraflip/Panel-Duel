@@ -173,7 +173,7 @@ export function renderPage(g: Ctx, m: MatchRecord): void {
   g.textBaseline = 'alphabetic';
   g.fillText('BLUE: ' + sideName(m, 0) + '  VS  RED: ' + sideName(m, 1), 50, 1360);
   g.textAlign = 'right';
-  g.fillText('SHARP MOVES ' + m.sharp + ',  BEST STREAK ' + m.bestStreak, PW - 50, 1360);
+  g.fillText('SHARP MOVES ' + (m.sharp ?? 0) + ',  BEST STREAK ' + m.bestStreak, PW - 50, 1360);
   g.font = font(24);
   g.fillStyle = 'rgba(13,11,16,0.6)';
   g.fillText('FIND THIS PAGE ON THE BOOTH WALL', PW - 50, 1404);

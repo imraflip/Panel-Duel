@@ -93,6 +93,44 @@ test('a button of the last screen does not work after the screen changed', () =>
   expect(booth.screen).toBe('start');
 });
 
+test('move tile taps cover the bumped top and resting bottom edges', () => {
+  const startMatch = (each?: () => void): Booth => {
+    const booth = new Booth({ seed: 5, makeCanvas: blankCanvas });
+    booth.key('KeyA');
+    booth.until(() => booth.screen === 'match', each);
+    return booth;
+  };
+  const bumpedFlash = (): { booth: Booth; bump: number } => {
+    let time = 0;
+    const countTime = () => (time += 1 / 60);
+    const booth = startMatch(countTime);
+    booth.until(() => booth.duel.phase === 'flash', countTime);
+    let bump = 8 * Math.abs(Math.sin(time * 14));
+    while (bump <= 7.5) {
+      booth.step(1 / 60);
+      countTime();
+      bump = 8 * Math.abs(Math.sin(time * 14));
+    }
+    return { booth, bump };
+  };
+
+  const top = bumpedFlash();
+  top.booth.game.draw(g);
+  expect(top.booth.tap(960, 926 - top.bump + 0.5)).toBe(true);
+  expect(top.booth.duel.locks[0].move).toBe('guard');
+
+  const bottom = bumpedFlash();
+  bottom.booth.game.draw(g);
+  expect(bottom.booth.tap(960, 1056)).toBe(true);
+  expect(bottom.booth.duel.locks[0].move).toBe('guard');
+
+  const stationary = startMatch();
+  stationary.until(() => stationary.duel.phase === 'standoff');
+  stationary.game.draw(g);
+  expect(stationary.tap(1226, 991)).toBe(true);
+  expect(stationary.duel.locks[0].move).toBe('dash');
+});
+
 test('the second screen stays on the wall', () => {
   const booth = new Booth({ seed: 5, makeCanvas: blankCanvas, wallOnly: true });
   for (const code of ['Escape', 'KeyP', 'KeyA', 'Space', 'Enter']) booth.key(code);
