@@ -109,9 +109,13 @@ GitHub Actions runs every check on each push to `main`, except the 30-minute boo
 
 <h2><img src="docs/title-jetbrains.png" alt="How JetBrains tools were used" height="56"></h2>
 
-- WebStorm is the project's IDE. Its shared run configurations in `.idea/` start the game, debug it in Chrome, build it and run the tests.
-- Panel Duel was developed with Claude Code, and with Junie and Claude Agent in JetBrains Air. They all follow the same project rules in [.junie/AGENTS.md](.junie/AGENTS.md).
-- Junie set up the repository, reviewed the game code before the release, fixed seven problems and wrote tests that play a whole match with only a gamepad or only taps. Its plans are in [.junie/plans/](.junie/plans/).
+Panel Duel is a WebStorm project, developed with Claude Code, and with Junie and Claude Agent in JetBrains Air. All of them follow the same project rules in [.junie/AGENTS.md](.junie/AGENTS.md).
+
+- **WebStorm** is the project's IDE. Eight shared run configurations in `.idea/` start the game, debug it in Chrome, open the wall, build the file and run the tests. Its code inspection was run on the whole project.
+- **JetBrains Air** gave each agent task its own session, with a plan to read and approve before the bigger changes. The plans are in [.junie/plans/](.junie/plans/).
+- **Junie** set up the repository, the project rules and the first commit. Later it reviewed the game code and found 13 problems. It fixed the seven worth fixing, each with a test. The most important one: on a busy day the best player dropped off the board after 60 more matches. It also wrote the tests that play a whole match with only a gamepad or only taps.
+- **Claude** worked on the rules, the comic drawing, the screens, the sounds, the booth launchers and the GitHub workflows.
+- **The agents checked each other.** Junie reviewed Claude's code, Claude reviewed Junie's fixes, and Junie closed the gaps Claude found in the tests.
 
 <h2><img src="docs/title-credits.png" alt="Credits and licence" height="56"></h2>
 
