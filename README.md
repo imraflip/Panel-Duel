@@ -4,7 +4,11 @@
 
 A three-button sword duel for the Cloud9 x JetBrains booth that draws your match as a comic page.
 
-<p><a href="https://imraflip.github.io/Panel-Duel/"><img src="docs/play.png" alt="Play now" height="70"></a></p>
+<p align="center">
+<a href="https://imraflip.github.io/Panel-Duel/"><img src="docs/play.png" alt="Play now. Click here, it opens in your browser." width="80%"></a>
+<br>
+<b>Play here: <a href="https://imraflip.github.io/Panel-Duel/">imraflip.github.io/Panel-Duel</a></b>
+</p>
 
 It runs in the browser. A match takes about 100 seconds. The [wall](https://imraflip.github.io/Panel-Duel/#wall) is the booth's second screen: open it in another window of the same browser and your page appears there after your match.
 
@@ -105,9 +109,12 @@ GitHub Actions runs every check on each push to `main`, except the 30-minute boo
 
 <h2><img src="docs/title-jetbrains.png" alt="How JetBrains tools were used" height="56"></h2>
 
-- WebStorm is the project's IDE. Its shared run configurations start the game, debug it in Chrome, build it and run the tests.
-- JetBrains Air is where I gave the coding agent its tasks and reviewed its changes.
-- Claude Agent in Air wrote code from those tasks. It split the game into typed modules, wrote the tests, and built the booth launchers and the GitHub workflows. The project rules it follows are in [.junie/AGENTS.md](.junie/AGENTS.md).
+- WebStorm is the project's IDE. Its shared run configurations in `.idea/` start the game, debug it in Chrome, build it and run the tests.
+- JetBrains Air, inside WebStorm, is where the agents worked while the repository was set up. Junie and Claude each had their own session.
+- Junie set up the repository in Air: it added the project rules in [.junie/AGENTS.md](.junie/AGENTS.md), kept personal IDE files out of git, ran the tests and the build, made the first commit and created the GitHub repository.
+- Claude Agent in Air cleaned up the project files before the first commit.
+
+Claude Code in a terminal then did most of the later coding: the TypeScript modules, the tests, the booth launchers and the GitHub workflows. It follows the same rules file as Junie.
 
 <h2><img src="docs/title-credits.png" alt="Credits and licence" height="56"></h2>
 
