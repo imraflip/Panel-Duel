@@ -1,10 +1,11 @@
 import type { Action } from '../input/actions.ts';
-import { halftone, logo } from '../render/comic.ts';
+import { halftone } from '../render/comic.ts';
 import { BASE_WIDTH, HEIGHT, INK, PAPER, clamp, font, type Ctx } from '../render/theme.ts';
 import { chip } from './chip.ts';
 import type { GameContext } from './context.ts';
 import type { Screen } from './screen.ts';
 import { drawWall } from './wall.ts';
+import { title } from './title.ts';
 
 const W = BASE_WIDTH;
 // One page of the open book.
@@ -151,7 +152,7 @@ export class BookScreen implements Screen {
     g.drawImage(paper, x, y);
     g.fillStyle = INK;
     g.fillRect(x + 36, band, w - 72, 200);
-    logo(g, cx, band + 100, 96, -0.04);
+    title(this.ctx, g, cx, band + 100, 96);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillStyle = INK;

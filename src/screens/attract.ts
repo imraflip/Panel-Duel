@@ -2,13 +2,13 @@ import { STYLES } from '../core/cpu.ts';
 import type { Duel } from '../core/duel.ts';
 import type { CpuStyle } from '../core/types.ts';
 import type { Action } from '../input/actions.ts';
-import { logo } from '../render/comic.ts';
 import { INK, PAPER, YELLOW, font, type Ctx } from '../render/theme.ts';
 import { chip, chipWidth } from './chip.ts';
 import type { GameContext } from './context.ts';
 import { drawFlight } from './hud.ts';
 import type { Screen } from './screen.ts';
 import { Stage } from './stage.ts';
+import { title } from './title.ts';
 
 const STYLE_NAMES = Object.keys(STYLES) as CpuStyle[];
 
@@ -59,7 +59,7 @@ export class AttractScreen implements Screen {
     this.stage.drawPanel(g);
     drawFlight(g, ctx, this.stage);
     this.stage.drawFlash(g);
-    logo(g, W / 2, 66, 104);
+    title(ctx, g, W / 2, 98, 100);
     chip(ctx, g, 70, 40, ctx.muted ? 'SOUND: OFF (M)' : 'SOUND: ON (M)', () => ctx.control.input({ type: 'sound' }));
     const wall = 'WALL OF PAGES (P)';
     chip(ctx, g, W - 70 - chipWidth(g, wall), 40, wall, () => ctx.control.go({ to: 'wall' }));

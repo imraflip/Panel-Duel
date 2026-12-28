@@ -1,10 +1,11 @@
 import { rankList } from '../core/ranking.ts';
 import type { MatchRecord } from '../core/types.ts';
-import { burst, caption, logo } from '../render/comic.ts';
+import { burst, caption } from '../render/comic.ts';
 import { BASE_WIDTH, BLUE, INK, PAPER, RED, YELLOW, font, type Ctx } from '../render/theme.ts';
 import { chip, chipWidth } from './chip.ts';
 import type { GameContext } from './context.ts';
 import type { Screen } from './screen.ts';
+import { title } from './title.ts';
 
 const W = BASE_WIDTH;
 
@@ -34,7 +35,7 @@ export class WallScreen implements Screen {
 
 // The open book is drawn over the wall, so it calls this too.
 export function drawWall(g: Ctx, ctx: GameContext, bookOpen: boolean): void {
-  logo(g, 330, 90, 110, -0.03);
+  title(ctx, g, 330, 104, 100);
   g.save();
   g.translate(1250, 90);
   g.rotate(-0.02);

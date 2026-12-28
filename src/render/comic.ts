@@ -1,5 +1,5 @@
 import { rng } from '../core/rng.ts';
-import { INK, PAPER, font, type Box, type Ctx, type Point } from './theme.ts';
+import { BLUE, INK, PAPER, RED, YELLOW, font, type Box, type Ctx, type Point } from './theme.ts';
 
 export function poly(g: Ctx, pts: readonly Point[]): void {
   g.beginPath();
@@ -219,26 +219,90 @@ export function panel(g: Ctx, pts: readonly Point[], draw: (g: Ctx, box: Box) =>
   g.stroke();
 }
 
-export function logo(g: Ctx, x: number, y: number, size: number, rot = -0.04): void {
+// The logo is drawn in its own units, with letters 192 high, around the middle of the two panels.
+const LOGO_LETTERS = 192;
+// Its size for letters of height 1, sword included.
+export const LOGO_BOX = { w: 4.7, h: 2.2 };
+
+// Two comic panels, one for each word, with a sword cutting between them.
+export function logo(g: Ctx, x: number, y: number, size: number, rot = 0): void {
   g.save();
   g.translate(x, y);
   g.rotate(rot);
+  g.scale(size / LOGO_LETTERS, size / LOGO_LETTERS);
+  // prettier-ignore
+  logoPanel(g, [[-422, -92], [28, -112], [-26, 112], [-404, 128]], '#0f3e74', BLUE, 4);
+  // prettier-ignore
+  logoPanel(g, [[64, -114], [422, -129], [406, 95], [10, 110]], '#6e0f2a', RED, 9);
+  logoWord(g, 'PANEL', -208, 12);
+  logoWord(g, 'DUEL', 222, -4);
+  logoSword(g);
+  g.restore();
+}
+
+function logoPanel(g: Ctx, pts: readonly Point[], bg: string, dots: string, seed: number): void {
+  panel(
+    g,
+    pts,
+    (p, b) => {
+      p.fillStyle = bg;
+      p.fillRect(b.x, b.y, b.w, b.h);
+      halftone(p, b.x, b.y, b.w, b.h, dots, { step: 15 });
+      speedLines(p, b.x + b.w / 2, b.y + b.h / 2, 70, 900, 60, 'rgba(255,255,255,0.35)', seed);
+    },
+    11,
+  );
+}
+
+function logoWord(g: Ctx, text: string, x: number, y: number): void {
+  const size = LOGO_LETTERS;
+  g.save();
+  g.translate(x, y);
+  g.transform(1, 0, -0.12, 1, 0, 0);
   g.font = font(size);
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillStyle = INK;
-  g.fillText('PANEL DUEL', size * 0.06, size * 0.07);
-  g.lineWidth = size * 0.14;
-  g.strokeStyle = INK;
   g.lineJoin = 'round';
-  g.strokeText('PANEL DUEL', 0, 0);
+  g.fillStyle = INK;
+  g.fillText(text, size * 0.06, size * 0.07);
+  g.lineWidth = size * 0.15;
+  g.strokeStyle = INK;
+  g.strokeText(text, 0, 0);
   g.lineWidth = size * 0.05;
   g.strokeStyle = '#ffffff';
-  g.strokeText('PANEL DUEL', 0, 0);
+  g.strokeText(text, 0, 0);
   const grd = g.createLinearGradient(0, -size / 2, 0, size / 2);
   grd.addColorStop(0, '#fff36b');
   grd.addColorStop(1, '#ff9a1f');
   g.fillStyle = grd;
-  g.fillText('PANEL DUEL', 0, 0);
+  g.fillText(text, 0, 0);
+  g.restore();
+}
+
+// Drawn along the x axis from the guard at 0 to the tip, then turned to point up.
+function logoSword(g: Ctx): void {
+  const length = 296;
+  g.save();
+  g.translate(-18, 134);
+  g.rotate(-1.33);
+  g.lineJoin = 'round';
+  g.strokeStyle = INK;
+  g.lineWidth = 14;
+  // prettier-ignore
+  poly(g, [[0, -10], [length - 40, -10], [length, 7], [0, 10]]);
+  g.stroke();
+  g.fillStyle = '#ffffff';
+  g.fill();
+  // prettier-ignore
+  poly(g, [[0, 2], [length - 24, 2], [length, 7], [0, 10]]);
+  g.fillStyle = '#b9c6d8';
+  g.fill();
+  g.lineWidth = 9;
+  g.strokeRect(-54, -10, 54, 20);
+  g.fillStyle = PAPER;
+  g.fillRect(-54, -10, 54, 20);
+  g.strokeRect(-10, -34, 20, 68);
+  g.fillStyle = YELLOW;
+  g.fillRect(-10, -34, 20, 68);
   g.restore();
 }

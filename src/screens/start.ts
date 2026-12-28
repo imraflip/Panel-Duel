@@ -2,13 +2,14 @@ import { STYLES } from '../core/cpu.ts';
 import { describe } from '../core/match.ts';
 import { resolve } from '../core/moves.ts';
 import type { CpuStyle, Lock, Move } from '../core/types.ts';
-import { burst, caption, centerCaption, logo } from '../render/comic.ts';
+import { burst, caption, centerCaption } from '../render/comic.ts';
 import { blend, fighter } from '../render/fighter.ts';
 import { scene, specFor } from '../render/scene.ts';
 import { BASE_WIDTH, INK, PAPER, SIDE_COLOR, SIDE_GLOW, YELLOW, font, type Ctx } from '../render/theme.ts';
 import { randomStyle } from './attract.ts';
 import type { GameContext } from './context.ts';
 import type { Screen } from './screen.ts';
+import { title } from './title.ts';
 
 const W = BASE_WIDTH;
 const COUNTDOWN = 5;
@@ -63,7 +64,7 @@ export class StartScreen implements Screen {
   }
 
   draw(g: Ctx): void {
-    logo(g, W / 2, 92, 130);
+    title(this.ctx, g, W / 2, 98, 100);
     RULES.forEach(({ win, lose, text, rot }, i) => {
       const x = 330 + i * 430;
       const y = 200;

@@ -35,28 +35,30 @@ function clash(win: Move, lose: Move): SceneSpec {
   return specFor({ a, b, res, word: describe(res).word, chapter: 0 });
 }
 
-function banner(): void {
+// The fighters on both sides of the logo, as a comic panel on ink.
+function poster(name: string, w: number, h: number, size: number, dot: number): void {
   const spec = clash('strike', 'dash');
   // The fighters stand on both sides of the name.
-  spec.f[0].x = 0.15;
-  spec.f[1].x = 0.85;
+  const side = w / h > 2 ? 0.15 : 0.21;
+  spec.f[0].x = side;
+  spec.f[1].x = 1 - side;
   spec.ix = 0.5;
   spec.iy = 0.62;
-  draw('banner', 1600, 640, (g) => {
+  draw(name, w, h, (g) => {
     g.fillStyle = INK;
-    g.fillRect(0, 0, 1600, 640);
-    halftone(g, 0, 0, 1600, 640, '#1d1a26', { step: 18 });
+    g.fillRect(0, 0, w, h);
+    halftone(g, 0, 0, w, h, '#1d1a26', { step: 18 });
     panel(
       g,
       [
         [40, 48],
-        [1564, 26],
-        [1540, 598],
-        [62, 616],
+        [w - 36, 26],
+        [w - 60, h - 42],
+        [62, h - 24],
       ],
-      (p, box) => scene(p, box, spec, { dot: 15, lines: 90, seed: 4 }),
+      (p, box) => scene(p, box, spec, { dot, lines: 90, seed: 4 }),
     );
-    logo(g, 800, 420, 190);
+    logo(g, w / 2, h * 0.66, size);
   });
 }
 
@@ -177,7 +179,10 @@ function screens(): void {
 
 GlobalFonts.registerFromPath(FONT, 'Bangers');
 mkdirSync(OUT, { recursive: true });
-banner();
+poster('banner', 1600, 640, 190, 15);
+// The project picture on Devpost (3:2), and the card GitHub shows when the repository is shared (2:1).
+poster('thumbnail', 1500, 1000, 270, 18);
+poster('social', 1280, 640, 190, 14);
 rule('strike', 'dash', 'A');
 rule('guard', 'strike', 'S');
 rule('dash', 'guard', 'D');

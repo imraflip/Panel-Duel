@@ -1,7 +1,7 @@
 import { STYLES } from '../core/cpu.ts';
 import { rng } from '../core/rng.ts';
 import type { MatchRecord, SavedClash, Side } from '../core/types.ts';
-import { caption, halftone, panel } from './comic.ts';
+import { caption, halftone, logo, panel } from './comic.ts';
 import { scene, specFor } from './scene.ts';
 import { INK, PAPER, SIDE_COLOR, YELLOW, font, lerp, type Ctx, type Point } from './theme.ts';
 
@@ -183,19 +183,7 @@ export function renderPage(g: Ctx, m: MatchRecord): void {
 function drawTitle(g: Ctx, m: MatchRecord): void {
   g.fillStyle = INK;
   g.fillRect(40, 36, PAGE_WIDTH - 80, 170);
-  g.save();
-  g.translate(70, 128);
-  g.rotate(-0.04);
-  g.font = font(128);
-  g.lineWidth = 14;
-  g.strokeStyle = INK;
-  g.strokeText('PANEL DUEL', 0, 0);
-  const grd = g.createLinearGradient(0, -80, 0, 20);
-  grd.addColorStop(0, '#fff36b');
-  grd.addColorStop(1, '#ff9a1f');
-  g.fillStyle = grd;
-  g.fillText('PANEL DUEL', 0, 0);
-  g.restore();
+  logo(g, 300, 121, 104);
   g.font = font(34);
   g.fillStyle = PAPER;
   g.textAlign = 'right';
