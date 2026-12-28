@@ -26,6 +26,16 @@ public static class Win {
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Box box);
   [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int w, int h, uint flags);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr window, uint message, IntPtr key, IntPtr extra);
+  [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
+  [DllImport("user32.dll")] static extern void keybd_event(byte key, byte scan, uint flags, IntPtr extra);
+  // Windows only lets a program change the front window right after a key press, so tap Alt first.
+  public static void Front(IntPtr window) {
+    if (GetForegroundWindow() == window) return;
+    keybd_event(0x12, 0, 0, IntPtr.Zero);
+    keybd_event(0x12, 0, 2, IntPtr.Zero);
+    SetForegroundWindow(window);
+  }
   // The game windows of one Chrome process.
   public static List<IntPtr> Games(int process) {
     var found = new List<IntPtr>();
@@ -97,13 +107,17 @@ function Open-Window($name, $address, $screen) {
   $x = $screen.Left + [int](($screen.Width - $w) / 2)
   $y = $screen.Top + [int](($screen.Height - $h) / 2)
   [void][Win]::SetWindowPos($window, [IntPtr]::Zero, $x, $y, $w, $h, 0x14)
-  Start-Sleep -Milliseconds 500
-  # F11 down and up.
-  [void][Win]::PostMessage($window, 0x100, [IntPtr]0x7A, [IntPtr]0x570001)
-  [void][Win]::PostMessage($window, 0x101, [IntPtr]0x7A, [IntPtr]0xC0570001L)
-  for ($i = 0; $i -lt 20; $i++) {
-    if (Test-Fills $window $screen) { Write-Host "The $name is full screen."; return }
-    Start-Sleep -Milliseconds 200
+  # Chrome ignores F11 in a window that is not in front, so bring it there, and try again if something took over.
+  for ($try = 0; $try -lt 4; $try++) {
+    [Win]::Front($window)
+    Start-Sleep -Milliseconds 500
+    # F11 down and up.
+    [void][Win]::PostMessage($window, 0x100, [IntPtr]0x7A, [IntPtr]0x570001)
+    [void][Win]::PostMessage($window, 0x101, [IntPtr]0x7A, [IntPtr]0xC0570001L)
+    for ($i = 0; $i -lt 10; $i++) {
+      Start-Sleep -Milliseconds 200
+      if (Test-Fills $window $screen) { Write-Host "The $name is full screen."; return }
+    }
   }
   Write-Host "The $name is open but not full screen. Drag it to its screen, click it and press F11."
   $script:manual = $true
