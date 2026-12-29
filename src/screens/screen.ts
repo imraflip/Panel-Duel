@@ -7,6 +7,8 @@ import type { Ctx } from '../render/theme.ts';
 export type ScreenName = 'attract' | 'start' | 'match' | 'name' | 'page' | 'wall' | 'book';
 
 export interface Screen {
+  // How loud the theme tune plays behind this screen, 0 to 1. Without this it plays in full.
+  musicLevel?(): number;
   readonly name: ScreenName;
   // How the keyboard is read while this screen is open.
   readonly keyMode: KeyMode;

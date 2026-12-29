@@ -1,3 +1,4 @@
+import { createMusic } from './audio/music.ts';
 import { createSound } from './audio/sound.ts';
 import { Game } from './game.ts';
 import { GamepadInput } from './input/gamepad.ts';
@@ -50,6 +51,7 @@ function start(): void {
   const back = findCanvas('back');
   const backG = context2d(back);
   const sound = createSound();
+  const music = createMusic();
   const pads = new GamepadInput();
   const game = new Game({
     seed: (Date.now() % 100000) + 1,
@@ -60,7 +62,12 @@ function start(): void {
     dateLabel,
     wallOnly: /wall/i.test(location.hash),
     sound: (name, opt) => sound.play(name, opt),
+    music: (level) => music.level(level),
   });
+  const unlock = (): void => {
+    sound.unlock();
+    music.unlock();
+  };
   let width = 0;
   let view: View = { scale: 1, ox: 0, oy: 0 };
 
@@ -96,7 +103,7 @@ function start(): void {
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
     for (const action of pads.poll(navigator.getGamepads?.() ?? [])) {
-      sound.unlock();
+      unlock();
       game.input(action);
     }
     game.update(dt);
@@ -118,13 +125,13 @@ function start(): void {
   window.addEventListener('resize', resize);
   window.addEventListener('keydown', (e) => {
     if (ignoresKey(e)) return;
-    sound.unlock();
+    unlock();
     const action = keyAction(e.code, e.key, game.keyMode);
     if (action?.type === 'fullscreen') toggleFullscreen();
     else if (action && game.input(action)) e.preventDefault();
   });
   canvas.addEventListener('pointerdown', (e) => {
-    sound.unlock();
+    unlock();
     canvas.focus();
     const [x, y] = point(e);
     game.input({ type: 'tap', x, y });

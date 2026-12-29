@@ -14,6 +14,8 @@ export interface GameEnv {
   makeCanvas(w: number, h: number): HTMLCanvasElement;
   store: Store;
   sound?(name: SoundName, opt: SoundOptions): void;
+  // How loud the theme tune is, 0 (silent) to 1. Called on every step.
+  music?(level: number): void;
   // Today, as used to pick today's matches, and as printed on the page.
   dayKey(): string;
   dateLabel(): string;

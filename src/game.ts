@@ -120,6 +120,8 @@ export class Game {
     const step = Math.min(dt, MAX_STEP);
     this.ctx.time += step;
     this.current.update(step);
+    const { env, muted } = this.ctx;
+    env.music?.(muted || env.wallOnly ? 0 : (this.current.musicLevel?.() ?? 1));
   }
 
   // The dotted dark background behind every screen.

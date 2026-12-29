@@ -62,7 +62,7 @@ The game is strict TypeScript drawn on a 2D canvas. It uses no game engine and n
 | `src/render/` | The comic look: colours, halftone dots, sound words, fighters and the comic page. |
 | `src/screens/` | One class per screen, from the start screen to the wall. |
 | `src/input/` | Keyboard, touch, mouse and gamepad. |
-| `src/audio/` | All sounds, made in code with Web Audio. |
+| `src/audio/` | All sounds and the theme music, made in code with Web Audio. |
 | `src/storage/` | Today's matches, saved in the browser. |
 
 `src/game.ts` switches between the screens. `src/main.ts` connects the game to the browser.
@@ -120,5 +120,5 @@ Panel Duel is a WebStorm project, developed with Claude Code, and with Junie and
 <h2><img src="docs/title-credits.png" alt="Credits and licence" height="56"></h2>
 
 - The font is [Bangers](https://github.com/googlefonts/bangers), copyright 2010 The Bangers Project Authors, under the [SIL Open Font License 1.1](assets/OFL-Bangers.txt).
-- The art is drawn in code and the sounds are made in code, all for this game.
+- The art is drawn in code, and the sounds and music are made in code, all for this game.
 - The code is under the [MIT licence](LICENSE).

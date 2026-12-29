@@ -22,6 +22,12 @@ export class MatchScreen implements Screen {
     this.cpu = cpu;
   }
 
+  // Quieter under the duel, and gone for the wait and NOW!, so that the cue is never covered.
+  musicLevel(): number {
+    const { phase } = this.duel;
+    return phase === 'standoff' || phase === 'flash' ? 0 : 0.6;
+  }
+
   get duel(): Duel {
     return this.stage.duel;
   }

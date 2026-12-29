@@ -7,7 +7,7 @@ A three-button comic sword duel for the Cloud9 x JetBrains booth. One player (Bl
 - src/render/: colours and layout sizes (theme.ts), comic drawing kit, fighters, scenes, the comic page.
 - src/screens/: one class per screen (attract, start, match, name, page, wall, book) behind the Screen interface in screen.ts. context.ts holds what they share; stage.ts, stamps.ts and hud.ts draw the duel.
 - src/input/: keyboard, pointer and gamepad turned into game actions.
-- src/audio/sound.ts: sounds made with Web Audio.
+- src/audio/: sound.ts makes the sound effects with Web Audio; band.ts, theme.ts and music.ts make and play the theme music.
 - src/storage/store.ts: saves in localStorage, or in memory when it is blocked.
 - src/game.ts: switches screens, runs update and draw. No browser code.
 - src/main.ts: browser start-up: canvas, letterboxing, frame loop, input, #wall mode.
